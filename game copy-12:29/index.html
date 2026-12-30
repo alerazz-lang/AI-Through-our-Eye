@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The map · AI Through our Eye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  --bg:#F3F6F8;--card:#FFFFFF;--ink:#1D2733;--muted:#4A5563;--head:#16324F;
+  --track:#E3E9EE;--line:#9AA9B8;--pro-t:#2E5E4E;--con-t:#8A2F1E;--mid-t:#8A5A12;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);color:var(--head);margin:0;line-height:1.05}
+p{margin:0}
+button{font-family:var(--body)}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid #E6A23C;outline-offset:2px}
+
+/* top bar */
+.top{background:#16324F;color:#fff}
+.top-inner{max-width:1440px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:30px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.modes{display:flex;gap:6px;background:#0F2238;padding:4px;border-radius:999px}
+.mode{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#DCE6EF;font-size:16px;font-weight:700;cursor:pointer}
+.mode[aria-pressed="true"]{background:#E6A23C;color:#1D2733}
+.factslink{margin-left:auto;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:2px solid #E6A23C;color:#F6D68A;font-weight:700;text-decoration:none}
+.factslink:hover{background:#E6A23C;color:#1D2733}
+.starbox{margin-left:12px;display:flex;align-items:center;gap:8px;font-weight:700;color:#F6D68A}
+
+/* layout */
+.wrap{max-width:1440px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border-radius:8px;padding:20px 22px}
+.h3{font-family:var(--display);font-weight:700;font-size:26px;color:var(--head)}
+.small{font-size:13px;color:var(--muted)}
+
+/* value chips (Aleema's styling: green when selected, plain when not) */
+.chip-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--line)}
+.chip[aria-pressed="true"]{background:#2E5E4E;color:#fff;border-color:#2E5E4E}
+
+.btn-o{min-height:38px;padding:0 12px;border-radius:6px;border:2px solid #16324F;background:#fff;color:#16324F;font-size:14px;font-weight:700;cursor:pointer}
+.btn-o[aria-pressed="true"]{background:#16324F;color:#fff}
+.btn{min-height:46px;padding:0 18px;border-radius:6px;border:0;font-size:16px;font-weight:700;cursor:pointer}
+.btn.go{background:#B5432C;color:#fff}
+.btn.dark{background:#16324F;color:#fff}
+.btn.ghost{background:#fff;color:#16324F;border:2px solid #16324F}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* map */
+.mapbox{position:relative;margin-top:12px;border:4px solid #16324F;border-radius:4px;background:#16324F;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapbox.dragging{cursor:grabbing}
+.mapbox svg{display:block;width:100%;height:auto}
+.legend{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);flex-wrap:wrap;margin-top:12px}
+.sw{width:32px;height:12px;border-radius:2px;display:inline-block}
+.jump-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* scorecard */
+.place{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--head)}
+.fitrow{display:flex;align-items:center;gap:16px;margin-top:10px}
+.fitnum{font-family:var(--display);font-weight:800;font-size:60px;line-height:1;color:var(--head)}
+.bar{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:5px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:560px){.sides{grid-template-columns:minmax(0,1fr)}}
+.side{border-top:6px solid var(--c)}
+.side h3{font-size:22px;margin-bottom:10px}
+.row{margin-bottom:12px}
+.row .lr{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.row .raw{font-size:12px;color:var(--muted)}
+.census{background:#16324F;color:#fff;border-radius:8px;padding:20px 22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:28px;color:#F6D68A;line-height:1.1}
+.stats span{font-size:13px;color:#DCE6EF}
+.unscored{border-left:6px solid #E6A23C}
+.unscored h3{font-size:22px;margin-bottom:8px}
+.unscored p{font-size:15px;margin-bottom:10px}
+details{font-size:15px}
+details summary{cursor:pointer;font-weight:700;color:var(--head)}
+details li{margin:6px 0}
+
+/* missions */
+.mission-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mission-dots{display:flex;gap:6px}
+.mdot{min-width:40px;min-height:36px;border-radius:6px;border:2px solid #16324F;background:#fff;color:#16324F;font-weight:700;cursor:pointer;font-size:14px}
+.mdot[aria-current="true"]{background:#16324F;color:#fff}
+.mtitle{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;color:var(--head);margin-top:10px}
+.mbrief{margin-top:10px;font-size:17px}
+.goal{margin-top:12px;background:#FFF6E3;border-left:5px solid #E6A23C;padding:10px 14px;border-radius:4px;font-size:16px}
+.meter{margin-top:14px}
+.meter .lr{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.mbar{position:relative;height:22px;background:var(--track);border-radius:11px;overflow:hidden;margin-top:6px}
+.mbar>span{display:block;height:100%;border-radius:11px;transition:width .15s}
+.mbar .target{position:absolute;top:-2px;bottom:-2px;width:3px;background:#1D2733}
+.cool-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cool{min-height:64px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;text-align:left;font-size:14px;color:var(--ink)}
+.cool strong{display:block;font-size:16px}
+.cool[aria-pressed="true"]{border-color:#16324F;background:#EAF1F7;box-shadow:inset 0 0 0 1px #16324F}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stars{font-size:40px;letter-spacing:4px;color:#E6A23C;line-height:1}
+.stars .off{color:#D5DDE5}
+.verdict{font-size:17px;margin-top:8px}
+.hall{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.person{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px}
+.person .who{font-size:13px;color:var(--muted)}
+.person .say{font-size:16px}
+.mood{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px}
+#error{display:none;max-width:760px;margin:40px auto;padding:24px;background:#fff;border-radius:8px;border-left:6px solid #B5432C}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html" title="Back to the home page">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6A23C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      AI Through our Eye
+    </a>
+    <div class="modes" role="group" aria-label="Mode" style="display:none">
+      <button type="button" class="mode" id="mode-explore" aria-pressed="true">Explore</button>
+      <button type="button" class="mode" id="mode-missions" aria-pressed="false">Missions</button>
+    </div>
+    <a class="factslink" href="facts.html">Fun facts</a>
+    <div class="starbox" aria-live="polite" style="display:none"><span aria-hidden="true">★</span><span id="star-total">0</span> stars</div>
+  </div>
+</header>
+
+<div id="error">
+  <h2 style="margin-bottom:10px">The game couldn't load its data</h2>
+  <p>Browsers block web pages opened by double-clicking from reading other files. Start a small local server instead. In Terminal, from the <code>game</code> folder, run:</p>
+  <pre style="background:#F3F6F8;padding:12px;border-radius:6px">python3 -m http.server 8000</pre>
+  <p>Then open <a href="http://localhost:8000">http://localhost:8000</a>. Also check that <code>tracts.geojson</code> and <code>values.json</code> are in the same folder as this page.</p>
+</div>
+
+<main class="wrap" id="app">
+  <div class="col">
+    <!-- EXPLORE: pick values -->
+    <div class="card" id="explore-card">
+      <div class="h3">Pick what you care about</div>
+        <div class="small" style="margin-top:12px;font-weight:700">Reasons to build here</div>
+      <div class="chip-row" id="pro-row"></div>
+        <div class="small" style="margin-top:12px;font-weight:700">Concerns to weigh</div>
+      <div class="chip-row" id="con-row"></div>
+      <div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn-o" id="find-best">Find the best spot based on my picks</button>
+        <span class="small" id="best-note"></span>
+      </div>
+    </div>
+
+    <!-- MISSIONS: brief -->
+    <div class="card" id="mission-card" hidden>
+      <div class="mission-head">
+        <div class="small" id="mission-count"></div>
+        <div class="mission-dots" id="mission-dots"></div>
+      </div>
+      <div class="mtitle" id="m-title"></div>
+      <p class="mbrief" id="m-brief"></p>
+      <div class="goal" id="m-goal"></div>
+    </div>
+
+    <div class="card">
+      <div class="h3">Drag the data center around the map</div>
+      <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 760 560" role="img" aria-label="Map of Colorado census tracts colored by fit"></svg></div>
+      <div class="legend">
+        <span id="legend-lo">Worse fit</span>
+        <span class="sw" style="background:#1F3A5A"></span><span class="sw" style="background:#2F6FA7"></span><span class="sw" style="background:#8FB3CF"></span><span class="sw" style="background:#E6A23C"></span><span class="sw" style="background:#F6D68A;border:1px solid #C9A24A"></span>
+        <span id="legend-hi">Better fit for your values</span>
+        <span style="margin-left:auto;display:flex;gap:8px">
+          <button type="button" class="btn-o" id="tog-counties" aria-pressed="true">Show Counties</button>
+          <button type="button" class="btn-o" id="tog-cities" aria-pressed="true">Show Cities</button>
+        </span>
+      </div>
+      <div class="jump-row" id="jumps"><strong style="font-size:14px">Jump to</strong></div>
+    </div>
+  </div>
+
+  <div class="col" aria-live="polite">
+    <!-- MISSIONS: meters + choices -->
+    <div class="card" id="play-card" hidden>
+      <div class="small" id="p-place"></div>
+      <div class="meter">
+        <div class="lr"><span style="color:var(--pro-t)">Supporters</span><span id="sup-num"></span></div>
+        <div class="mbar"><span id="sup-bar"></span><i class="target" id="sup-target"></i></div>
+      </div>
+      <div class="meter">
+        <div class="lr"><span style="color:var(--con-t)">Neighbors</span><span id="nei-num"></span></div>
+        <div class="mbar"><span id="nei-bar"></span><i class="target" id="nei-target"></i></div>
+      </div>
+      <div class="small" style="margin-top:8px">The black line is the mission goal.</div>
+      <div style="margin-top:16px;font-weight:700">Choose a cooling system</div>
+      <div class="cool-row">
+        <button type="button" class="cool" id="cool-water" aria-pressed="true"><strong>Water cooling</strong>Uses less electricity, but lots of water</button>
+        <button type="button" class="cool" id="cool-air" aria-pressed="false"><strong>Air cooling</strong>Saves water, but uses more electricity, worse in hot places</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn go" id="build">Build here</button>
+        <button type="button" class="btn ghost" id="say-no">It can't be done</button>
+      </div>
+      <p class="small" id="area-note" style="margin-top:8px"></p>
+    </div>
+
+    <!-- MISSIONS: result -->
+    <div class="card" id="result-card" hidden>
+      <div class="stars" id="r-stars"></div>
+      <p class="verdict" id="r-verdict"></p>
+      <div class="h3" style="font-size:22px;margin-top:16px">Town hall</div>
+      <div class="hall" id="r-hall"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="retry">Try again</button>
+        <button type="button" class="btn dark" id="next">Next mission</button>
+      </div>
+    </div>
+
+    <!-- EXPLORE: scorecard -->
+    <div class="card" id="score-card">
+      <div class="small" id="county"></div>
+      <div class="place" id="place">Loading data...</div>
+      <div id="fit-wrap">
+        <div class="fitrow">
+          <div class="fitnum" id="fitnum"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <div class="small">Fit for your values, out of 10</div>
+            <div class="bar" style="height:14px"><span id="fitbar"></span></div>
+          </div>
+        </div>
+        <p style="margin-top:12px;font-size:16px" id="summary"></p>
+      </div>
+      <p id="nopicks" hidden>Pick at least one value to see how this spot scores.</p>
+    </div>
+
+    <div class="sides">
+      <div class="card side" style="--c:#2E5E4E"><h3 style="color:var(--pro-t)">Reasons to Build Here</h3><div id="pro-list"></div></div>
+      <div class="card side" style="--c:#B5432C"><h3 style="color:var(--con-t)">Concerns to Weigh</h3><div id="con-list"></div></div>
+    </div>
+    <div class="census">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline">
+        <div class="h3" style="color:#fff;font-size:22px">Who lives within 15 miles</div>
+        <span style="font-size:13px;color:#C9D6E3">U.S. Census, 2020-2024</span>
+      </div>
+      <div class="stats">
+        <div><b id="c-people"></b><span>People</span></div>
+        <div><b id="c-kids"></b><span>Kids under 18</span></div>
+        <div><b id="c-income"></b><span>Typical household income (approx.)</span></div>
+        <div><b id="c-rent"></b><span>Homes that are rented</span></div>
+      </div>
+    </div>
+    <div class="card unscored">
+      <h3>Not scored, but worth knowing</h3>
+      <p><strong>Tax money.</strong> Data centers pay local property taxes, mostly on their expensive computer equipment. That money can help schools and roads, especially in small counties. Unlike most states, Colorado offers no special tax breaks for data centers, so how much a town gets depends on local deals. We don't score this because there isn't fair, simple data to predict it.</p>
+      <p><strong>Electric bills.</strong> Big data centers need new power plants and lines. Who pays for them is decided by state regulators. Xcel's original plan said home electric rates could rise as much as 50% by 2031 without protections. We don't score this because the answer depends on rules that haven't been decided yet.</p>
+    </div>
+    <div class="card">
+      <details>
+        <summary>How the scores are made</summary>
+        <p style="margin:10px 0">Every Colorado neighborhood (census tract) is ranked against all the others on each value, then scaled from 0 to 10. 10 always means best for that value. In Explore, your fit score is the average of the values you picked.</p>
+        <p style="margin:10px 0">The "best spot based on my picks" counts half the average score and half the lowest score, so a place can't win by hiding a deal-breaker.</p>
+        <ul id="method"></ul>
+        <p class="small">Sources: U.S. Census American Community Survey 2020-2024, Colorado EnviroScreen 2.0, federal transmission line map (2022), EIA power plants (2025), U.S. Drought Monitor, NOAA Climate Normals 1991-2020.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+
+<script>
+(function(){
+  var W = 760, H = 560;
+  var TOWNS = [
+    ['Denver',-104.99,39.74],['Aurora',-104.83,39.73],['Boulder',-105.27,40.01],['Fort Collins',-105.08,40.59],
+    ['Greeley',-104.71,40.42],['Colorado Springs',-104.82,38.83],['Pueblo',-104.61,38.25],['Grand Junction',-108.55,39.06],
+    ['Durango',-107.88,37.27],['Steamboat Springs',-106.83,40.48],['Craig',-107.55,40.52],['Limon',-103.69,39.26],
+    ['Sterling',-103.21,40.63],['Lamar',-102.62,38.09],['Alamosa',-105.87,37.47],['Vail',-106.37,39.64],
+    ['Salida',-106.0,38.53],['Trinidad',-104.5,37.17],['Longmont',-105.1,40.17],['Glenwood Springs',-107.32,39.55],
+    ['Montrose',-107.88,38.48],['Cortez',-108.59,37.35],['Fort Morgan',-103.8,40.25],['La Junta',-103.54,37.98]
+  ];
+  var LABELS = ['Denver','Boulder','Fort Collins','Greeley','Colorado Springs','Pueblo','Grand Junction','Durango',
+                'Steamboat Springs','Glenwood Springs','Montrose','Alamosa','Trinidad','Sterling','Limon','Lamar'];
+  var JUMPS = [['Aurora',-104.72,39.70],['Colorado Springs',-104.80,38.85],['Eastern Plains',-103.69,39.30],['Craig',-107.55,40.50]];
+  var PINS = [['Aurora, 500 MW proposed (approx. location)',-104.72,39.70],['Colorado Springs, 50 MW (approx.)',-104.80,38.85]];
+  var DEFAULT_PICKS = ['grid','jobs','water','cool','homes'];
+  var UNITS = {
+    dist_line_230kv_mi: function(v){ return v.toFixed(1) + ' mi to a 230 kV+ power line'; },
+    dist_line_115kv_mi: function(v){ return v.toFixed(1) + ' mi to a 115 kV+ power line'; },
+    people_15mi: function(v){ return fmt(v) + ' people within 15 mi'; },
+    kids_15mi: function(v){ return fmt(v) + ' kids within 15 mi'; },
+    clean_mw_25mi: function(v){ return fmt(v) + ' MW of solar and wind within 25 mi'; },
+    severe_drought_pct: function(v){ return v.toFixed(0) + '% of weeks in severe drought'; },
+    drought: function(v){ return 'Drought indicator ' + v.toFixed(2); },
+    cooling_degree_days: function(v){ return fmt(v) + ' cooling degree days a year'; },
+    ozone: function(v){ return 'Ozone level ' + v.toFixed(1); },
+    es_score_pctl: function(v){ return 'EnviroScreen ' + v.toFixed(0) + ' of 100'; }
+  };
+
+  /* ---------- Missions ----------
+     size:    data center size in MW (shown to the player)
+     weights: values that count extra in a meter (1 = normal)
+     target:  goal for BOTH meters, in %
+     area:    optional [name, lon, lat, miles] the company insists on      */
+  var MISSIONS = [
+    { title: 'Your first data center', size: 100,
+      brief: 'A tech company wants to build a 100 MW data center. That uses about as much power as 100,000 Colorado homes. Find a spot where both supporters and neighbors are happy.',
+      target: 55, weights: {} },
+    { title: 'Drought year', size: 100,
+      brief: 'Colorado is in a bad drought and towns are asking people to save water. Water now counts double for neighbors. Think about where you build, and how you cool it.',
+      target: 55, weights: { water: 2 } },
+    { title: 'The big one', size: 500,
+      brief: 'This one is 500 MW, the size of the real proposal in Aurora: about 11 times the power Denver International Airport uses. Something this big affects more people, so homes nearby and water count extra.',
+      target: 55, weights: { homes: 2, water: 1.5 } },
+    { title: 'Metro or nothing', size: 200,
+      brief: 'The company will only build within 25 miles of downtown Denver, close to its customers. Find a spot both sides accept, or tell them honestly that it can\'t be done.',
+      target: 65, weights: {}, area: ['downtown Denver', -104.99, 39.74, 25] }
+  ];
+
+  /* ---------- Town hall ---------- */
+  var PEOPLE = [
+    { name: 'Rosa', role: 'Rancher', key: 'water', color: '#8A5A12',
+      good: 'Water isn\'t as tight here as other places. I can live with this.',
+      mid: 'Depends how much water it drinks in August. Show me the numbers.',
+      bad: 'We already fight over every drop out here. This is a hard no from me.' },
+    { name: 'Jay', role: 'High school junior', key: 'clean', color: '#2F6FA7',
+      good: 'Solar and wind right nearby? Okay, that\'s actually kind of cool.',
+      mid: 'There\'s some clean power around, but not much. Can they add more?',
+      bad: 'So this runs mostly on gas and coal? Not the future I want.' },
+    { name: 'Dana', role: 'Utility engineer', key: 'grid', color: '#16324F',
+      good: 'Big power lines are right there. We could hook this up fast.',
+      mid: 'Doable, but we\'d need some grid upgrades first.',
+      bad: 'No big line for miles. Somebody has to pay for a new one.' },
+    { name: 'Luis', role: 'Electrician', key: 'jobs', color: '#2E5E4E',
+      good: 'Plenty of workers nearby. That\'s a couple of years of good jobs.',
+      mid: 'Some of us would have to drive a ways, but there\'s work.',
+      bad: 'Hardly anyone lives out here to build it. They\'ll bring crews from out of state.' },
+    { name: 'Mr. Okafor', role: 'Parent, lives nearby', key: 'homes', color: '#B5432C',
+      good: 'It\'s far from neighborhoods. My kids won\'t even hear it.',
+      mid: 'There are some homes nearby. I want rules on noise and lights.',
+      bad: 'This is right next to where families live. Not okay.' },
+    { name: 'Grace', role: 'Community organizer', key: 'burden', color: '#5B4B8A',
+      good: 'This area isn\'t already carrying extra pollution. That seems fair.',
+      mid: 'This area carries some burden already. Let\'s hear more.',
+      bad: 'This neighborhood already deals with more pollution than most. Pick somewhere else.' }
+  ];
+
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function heat(v){ return v == null ? '#5B6E80' : v < 4 ? '#1F3A5A' : v < 5 ? '#2F6FA7' : v < 6 ? '#8FB3CF' : v < 7 ? '#E6A23C' : '#F6D68A'; }
+  function milesBetween(lon1, lat1, lon2, lat2){ var dx = (lon1 - lon2) * 53.6, dy = (lat1 - lat2) * 69; return Math.sqrt(dx*dx + dy*dy); }
+  function clamp10(x){ return Math.max(0, Math.min(10, x)); }
+  function num(x){ return (x == null || isNaN(x)) ? null : +x; }
+
+  /* ---------- geometry helpers ---------- */
+  // Signed area in lon/lat: positive = counterclockwise, negative = clockwise
+  function signedArea(r){ var a = 0; for (var i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a / 2; }
+  // d3 draws on a sphere: outer rings must be clockwise, holes counterclockwise.
+  // Files from Python can use either direction, so fix every ring.
+  function fixPolygon(rings){
+    return rings.map(function(r, k){
+      var ccw = signedArea(r) > 0;
+      var wantCcw = k > 0;               // holes counterclockwise, outer ring clockwise
+      return ccw === wantCcw ? r : r.slice().reverse();
+    });
+  }
+  function reverseAll(g){
+    var flip = function(p){ return p.map(function(r){ return r.slice().reverse(); }); };
+    if (g.type === 'Polygon') g.coordinates = flip(g.coordinates);
+    else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(flip);
+  }
+  function fixGeom(g){
+    if (g.type === 'Polygon') g.coordinates = fixPolygon(g.coordinates);
+    else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(fixPolygon);
+  }
+  function inRing(x, y, r){
+    var inside = false;
+    for (var i = 0, j = r.length - 1; i < r.length; j = i++){
+      var xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function inPoly(x, y, rings){ if (!inRing(x, y, rings[0])) return false; for (var k = 1; k < rings.length; k++) if (inRing(x, y, rings[k])) return false; return true; }
+  function contains(f, lon, lat){
+    var b = f._bbox; if (lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) return false;
+    var g = f.geometry;
+    if (g.type === 'Polygon') return inPoly(lon, lat, g.coordinates);
+    return g.coordinates.some(function(p){ return inPoly(lon, lat, p); });
+  }
+  function bbox(g){
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach(function(p){ p[0].forEach(function(c){
+      if (c[0] < b[0]) b[0] = c[0]; if (c[1] < b[1]) b[1] = c[1]; if (c[0] > b[2]) b[2] = c[0]; if (c[1] > b[3]) b[3] = c[1];
+    }); });
+    return b;
+  }
+
+  /* ---------- load ---------- */
+  Promise.all([
+    fetch('tracts.geojson').then(function(r){ if (!r.ok) throw new Error(); return r.json(); }),
+    fetch('values.json').then(function(r){ if (!r.ok) throw new Error(); return r.json(); }),
+    fetch('counties.geojson').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+  ]).then(function(res){ start(res[0], res[1], res[2]); })
+    .catch(function(err){ console.error(err); document.getElementById('error').style.display = 'block'; document.getElementById('app').style.display = 'none'; });
+
+  function start(fc, values, counties){
+    fc.features = fc.features.filter(function(f){ return f.geometry; });
+    fc.features.forEach(function(f){
+      fixGeom(f.geometry);
+      if (d3.geoArea(f) > 2 * Math.PI) reverseAll(f.geometry);   // safety check
+      f._bbox = bbox(f.geometry);
+    });
+    // One point inside each tract (used by "most balanced spot" and missions)
+    fc.features.forEach(function(f){
+      var b = f._bbox, spot = null;
+      for (var i = 1; i < 6 && !spot; i++) for (var j = 1; j < 6 && !spot; j++){
+        var lon = b[0] + (b[2] - b[0]) * i / 6, lat = b[1] + (b[3] - b[1]) * j / 6;
+        if (contains(f, lon, lat)) spot = [lon, lat];
+      }
+      f._pt = spot;
+    });
+
+    var byKey = {}; values.forEach(function(v){ byKey[v.key] = v; });
+    var picks = {}; values.forEach(function(v){ picks[v.key] = DEFAULT_PICKS.indexOf(v.key) >= 0; });
+    var pos = {lon: -104.72, lat: 39.70}, current = null;
+    var mode = 'explore', mi = 0, cooling = 'water', locked = false;
+    var bestStars = {};
+    try { bestStars = JSON.parse(localStorage.getItem('pluggedin-stars') || '{}'); } catch (e) { bestStars = {}; }
+
+    /* ---------- chips (explore) ---------- */
+    values.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip ' + v.side; b.textContent = v.label;
+      b.setAttribute('aria-pressed', picks[v.key] ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        picks[v.key] = !picks[v.key];
+        b.setAttribute('aria-pressed', picks[v.key] ? 'true' : 'false');
+        paint(); update();
+      });
+      document.getElementById(v.side === 'pro' ? 'pro-row' : 'con-row').appendChild(b);
+    });
+    document.getElementById('method').innerHTML = values.map(function(v){
+      return '<li><strong>' + esc(v.label) + ':</strong> ' + esc(v.meaning) + '</li>';
+    }).join('');
+
+    /* ---------- map ---------- */
+    var svg = d3.select('#map');
+    var proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], fc);
+    var path = d3.geoPath(proj);
+    var tractPaths = svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path).attr('stroke-width', 0.4);
+
+    var countyLayer = svg.append('g').attr('pointer-events', 'none');
+    var countyNames = svg.append('g').attr('pointer-events', 'none');
+    var cityList = TOWNS.filter(function(t){ return LABELS.indexOf(t[0]) >= 0; });
+    var cityPts = cityList.map(function(t){ return proj([t[1], t[2]]); });
+    if (counties && counties.features){
+      var cf = counties.features.filter(function(f){ return f.geometry; });
+      cf.forEach(function(f){ fixGeom(f.geometry); if (d3.geoArea(f) > 2 * Math.PI) reverseAll(f.geometry); });
+      countyLayer.selectAll('path').data(cf).join('path').attr('d', path).attr('fill', 'none')
+        .attr('stroke', '#FFFFFF').attr('stroke-opacity', 0.7).attr('stroke-width', 1.1).attr('stroke-linejoin', 'round');
+      cf.forEach(function(f){
+        if (path.area(f) < 900) return;
+        var c = path.centroid(f);
+        if (!isFinite(c[0])) return;
+        for (var i = 0; i < cityPts.length; i++){
+          if (Math.abs(cityPts[i][0] + 30 - c[0]) < 50 && Math.abs(cityPts[i][1] - c[1]) < 14){ c = [c[0], c[1] + 16]; break; }
+        }
+        countyNames.append('text').attr('x', c[0]).attr('y', c[1]).attr('text-anchor', 'middle')
+          .attr('font-size', 9.5).attr('font-weight', 700).attr('letter-spacing', '0.06em')
+          .attr('fill', '#FFFFFF').attr('stroke', '#16324F').attr('stroke-width', 2.6).attr('stroke-opacity', 0.55)
+          .attr('paint-order', 'stroke').attr('font-family', 'Atkinson Hyperlegible, Verdana, sans-serif')
+          .text(String(f.properties.county_name || '').toUpperCase());
+      });
+    }
+    var cityLayer = svg.append('g').attr('pointer-events', 'none');
+    cityList.forEach(function(t, i){
+      var p = cityPts[i];
+      cityLayer.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', 3.5).attr('fill', '#FFFFFF').attr('stroke', '#16324F').attr('stroke-width', 2);
+      var txt = t[0] === 'Steamboat Springs' ? 'Steamboat' : t[0] === 'Glenwood Springs' ? 'Glenwood' : t[0];
+      var g = cityLayer.append('g').attr('transform', 'translate(' + (p[0] + 7) + ',' + (p[1] + 4) + ')');
+      g.append('rect').attr('x', -3).attr('y', -11).attr('width', txt.length * 6.1 + 8).attr('height', 15).attr('rx', 3).attr('fill', '#FFFFFF').attr('fill-opacity', 0.92);
+      g.append('text').attr('x', 1).attr('font-size', 11).attr('font-weight', 700).attr('fill', '#16324F')
+        .attr('font-family', 'Atkinson Hyperlegible, Verdana, sans-serif').text(txt);
+    });
+    var pinLayer = svg.append('g').attr('pointer-events', 'none');
+    PINS.forEach(function(pn){
+      var p = proj([pn[1], pn[2]]);
+      pinLayer.append('path').attr('d', 'M' + (p[0] - 6) + ' ' + (p[1] - 10) + ' L' + (p[0] + 6) + ' ' + (p[1] - 10) + ' L' + p[0] + ' ' + p[1] + ' Z')
+        .attr('fill', '#B5432C').attr('stroke', '#FFFFFF').attr('stroke-width', 1.2);
+      pinLayer.append('title').text(pn[0]);
+    });
+    var areaLayer = svg.append('g').attr('pointer-events', 'none');
+    var ring = svg.append('circle').attr('fill', 'rgba(181,67,44,0.25)').attr('stroke', '#fff').attr('stroke-width', 3).attr('pointer-events', 'none');
+    var icon = svg.append('g').attr('tabindex', 0).attr('role', 'button').style('cursor', 'grab');
+    icon.append('rect').attr('x', -22).attr('y', -22).attr('width', 44).attr('height', 44).attr('rx', 8).attr('fill', '#B5432C').attr('stroke', '#fff').attr('stroke-width', 3);
+    icon.append('g').attr('transform', 'translate(-12,-12)').html('<rect x="3" y="3" width="18" height="6" rx="1" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="11" width="18" height="6" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 6h.01M7 14h.01M11 6h6M11 14h6M8 21h8M12 17v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>');
+
+    function toggle(id, layers){
+      var b = document.getElementById(id);
+      b.addEventListener('click', function(){
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        layers.forEach(function(l){ l.style('display', on ? null : 'none'); });
+      });
+    }
+    toggle('tog-counties', [countyLayer, countyNames]);
+    toggle('tog-cities', [cityLayer]);
+
+    /* ---------- scoring helpers ---------- */
+    function activeValues(){ return mode === 'missions' ? values : values.filter(function(v){ return picks[v.key]; }); }
+    function fit(p){
+      var a = activeValues(), s = 0, n = 0;
+      a.forEach(function(v){ var x = num(p['score_' + v.key]); if (x != null){ s += x; n++; } });
+      return n ? s / n : null;
+    }
+    // Scores after the cooling choice: water cooling uses more water, air cooling more electricity
+    function adjusted(p, cool){
+      var s = {};
+      values.forEach(function(v){ s[v.key] = num(p['score_' + v.key]); });
+      if (s.water != null) s.water = clamp10(s.water + (cool === 'water' ? -2.5 : 2.5));
+      if (s.cool != null) s.cool = clamp10(s.cool + (cool === 'water' ? 1 : -1.5));
+      return s;
+    }
+    function meters(p, m, cool){
+      var s = adjusted(p, cool), out = {};
+      ['pro', 'con'].forEach(function(side){
+        var tot = 0, wsum = 0;
+        values.forEach(function(v){
+          if (v.side !== side || s[v.key] == null) return;
+          var w = (m.weights && m.weights[v.key]) || 1;
+          tot += s[v.key] * w; wsum += w;
+        });
+        out[side] = wsum ? tot / wsum * 10 : null;
+      });
+      return { sup: out.pro, nei: out.con, scores: s };
+    }
+    function inArea(m, lon, lat){ return !m.area || milesBetween(lon, lat, m.area[1], m.area[2]) <= m.area[3]; }
+    function bestFor(m){
+      var best = null;
+      fc.features.forEach(function(f){
+        if (!f._pt || !inArea(m, f._pt[0], f._pt[1])) return;
+        ['water', 'air'].forEach(function(cool){
+          var r = meters(f.properties, m, cool);
+          if (r.sup == null || r.nei == null) return;
+          var low = Math.min(r.sup, r.nei);
+          if (!best || low > best.low) best = { f: f, cool: cool, low: low };
+        });
+      });
+      return best;
+    }
+
+    function paint(){
+      tractPaths.attr('fill', function(d){
+        var v;
+        if (mode === 'missions'){
+          var m = MISSIONS[mi], r = meters(d.properties, m, cooling);
+          v = (r.sup == null || r.nei == null) ? null : Math.min(r.sup, r.nei) / 10;
+          if (d._pt && !inArea(m, d._pt[0], d._pt[1])) return '#3A4B5E';
+        } else v = fit(d.properties);
+        return heat(v);
+      }).attr('stroke', function(){ return d3.select(this).attr('fill'); });
+    }
+
+    function findTract(lon, lat){
+      if (current && contains(current, lon, lat)) return current;
+      for (var i = 0; i < fc.features.length; i++) if (contains(fc.features[i], lon, lat)) return fc.features[i];
+      return null;
+    }
+    function placeName(lon, lat){
+      var near = TOWNS.map(function(tw){ return {n: tw[0], d: milesBetween(lon, lat, tw[1], tw[2])}; }).sort(function(a, b){ return a.d - b.d; })[0];
+      return near.d < 8 ? 'In ' + near.n : Math.round(near.d) + ' miles from ' + near.n;
+    }
+    function countyName(p){
+      var parts = String(p.NAME || '').split(/[;,]/).map(function(s){ return s.trim(); });
+      return parts.length > 1 ? parts[1] : '';
+    }
+
+    function rowsHTML(list, side){
+      if (!list.length) return '<div class="small">' + (side === 'pro' ? 'No supporter values picked.' : 'No concerns picked.') + '</div>';
+      return list.map(function(v){
+        var p = current.properties, sc = num(p['score_' + v.key]), raw = num(p[v.column]);
+        if (sc == null) return '<div class="row"><div class="lr"><span>' + esc(v.label) + '</span><span class="small">No data here</span></div></div>';
+        var word, tone, fill;
+        if (sc >= 6.5){ word = side === 'pro' ? 'Strong case' : 'Little concern'; tone = 'var(--pro-t)'; fill = '#2E5E4E'; }
+        else if (sc >= 4){ word = side === 'pro' ? 'Some case' : 'Some concern'; tone = 'var(--mid-t)'; fill = '#E6A23C'; }
+        else { word = side === 'pro' ? 'Weak case' : 'Big concern'; tone = 'var(--con-t)'; fill = '#B5432C'; }
+        var rawTxt = (raw != null && UNITS[v.column]) ? UNITS[v.column](raw) : '';
+        return '<div class="row"><div class="lr"><span>' + esc(v.label) + '</span><strong style="color:' + tone + '">' + word + '</strong></div>' +
+               '<div class="bar"><span style="width:' + Math.max(4, sc * 10) + '%;background:' + fill + '"></span></div>' +
+               '<div class="raw">' + esc(rawTxt) + '</div></div>';
+      }).join('');
+    }
+
+    /* ---------- update everything for the current spot ---------- */
+    function update(){
+      var xy = proj([pos.lon, pos.lat]);
+      icon.attr('transform', 'translate(' + xy[0] + ',' + xy[1] + ')');
+      var edge = proj([pos.lon, pos.lat + 15 / 69]);
+      ring.attr('cx', xy[0]).attr('cy', xy[1]).attr('r', Math.abs(xy[1] - edge[1]));
+      var t = findTract(pos.lon, pos.lat);
+      if (!t) return;
+      current = t;
+      var p = t.properties, place = placeName(pos.lon, pos.lat);
+      document.getElementById('place').textContent = place;
+      document.getElementById('county').textContent = countyName(p);
+      icon.attr('aria-label', 'Data center, ' + place + '. Use arrow keys to move.');
+
+      var active = activeValues(), f = fit(p);
+      document.getElementById('fit-wrap').hidden = !active.length;
+      document.getElementById('nopicks').hidden = !!active.length;
+      if (active.length){
+        document.getElementById('fitnum').textContent = f == null ? '–' : f.toFixed(1);
+        var fb = document.getElementById('fitbar');
+        fb.style.width = (f == null ? 0 : Math.max(4, f * 10)) + '%';
+        fb.style.background = f >= 6.5 ? '#2E5E4E' : f >= 4.5 ? '#E6A23C' : '#B5432C';
+        var ranked = active.filter(function(v){ return num(p['score_' + v.key]) != null; })
+          .sort(function(a, b){ return p['score_' + b.key] - p['score_' + a.key]; });
+        document.getElementById('summary').innerHTML = ranked.length
+          ? '<strong>Strongest here:</strong> ' + esc(ranked[0].label) + '. <strong>Biggest trade-off:</strong> ' + esc(ranked[ranked.length - 1].label) + '.' : '';
+      }
+      document.getElementById('pro-list').innerHTML = rowsHTML(active.filter(function(v){ return v.side === 'pro'; }), 'pro');
+      document.getElementById('con-list').innerHTML = rowsHTML(active.filter(function(v){ return v.side === 'con'; }), 'con');
+      document.getElementById('c-people').textContent = p.people_15mi != null ? fmt(p.people_15mi) : '–';
+      document.getElementById('c-kids').textContent = p.kids_15mi != null ? fmt(p.kids_15mi) : '–';
+      document.getElementById('c-income').textContent = p.income_15mi_approx ? '$' + Math.round(p.income_15mi_approx / 1000) + 'k' : '–';
+      document.getElementById('c-rent').textContent = p.pct_rented_15mi != null ? Math.round(p.pct_rented_15mi) + '%' : '–';
+      if (mode === 'missions') updatePlay();
+    }
+
+    /* ---------- missions ---------- */
+    function setMeter(id, val, target){
+      var bar = document.getElementById(id + '-bar');
+      document.getElementById(id + '-num').textContent = val == null ? '–' : Math.round(val) + '%';
+      bar.style.width = (val == null ? 0 : val) + '%';
+      bar.style.background = val == null ? '#9AA9B8' : val >= target ? '#2E5E4E' : val >= target - 15 ? '#E6A23C' : '#B5432C';
+      document.getElementById(id + '-target').style.left = 'calc(' + target + '% - 1px)';
+    }
+    function updatePlay(){
+      if (!current) return;
+      var m = MISSIONS[mi], r = meters(current.properties, m, cooling);
+      setMeter('sup', r.sup, m.target);
+      setMeter('nei', r.nei, m.target);
+      var ok = inArea(m, pos.lon, pos.lat);
+      document.getElementById('build').disabled = !ok;
+      document.getElementById('area-note').textContent = ok ? '' : 'This spot is outside the area the company will accept (' + m.area[3] + ' miles from ' + m.area[0] + ').';
+      document.getElementById('p-place').textContent = placeName(pos.lon, pos.lat) + (countyName(current.properties) ? ', ' + countyName(current.properties) : '');
+    }
+    function renderStars(n){ var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '<span class="off">★</span>'; return s; }
+    function saveStars(n){
+      if (!(bestStars[mi] >= n)) bestStars[mi] = n;
+      try { localStorage.setItem('pluggedin-stars', JSON.stringify(bestStars)); } catch (e) {}
+      showTotals();
+    }
+    function showTotals(){
+      var tot = 0; for (var k in bestStars) tot += bestStars[k];
+      document.getElementById('star-total').textContent = tot + ' of ' + (MISSIONS.length * 3);
+      renderDots();
+    }
+    function renderDots(){
+      var box = document.getElementById('mission-dots'); box.innerHTML = '';
+      MISSIONS.forEach(function(m, i){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'mdot';
+        b.textContent = (i + 1) + (bestStars[i] ? ' ' + '★'.repeat(bestStars[i]) : '');
+        b.setAttribute('aria-label', 'Mission ' + (i + 1) + ', ' + (bestStars[i] || 0) + ' stars');
+        if (i === mi) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', function(){ loadMission(i); });
+        box.appendChild(b);
+      });
+    }
+    function drawArea(){
+      areaLayer.selectAll('*').remove();
+      var m = MISSIONS[mi];
+      if (mode !== 'missions' || !m.area) return;
+      var c = proj([m.area[1], m.area[2]]), e = proj([m.area[1], m.area[2] + m.area[3] / 69]);
+      areaLayer.append('circle').attr('cx', c[0]).attr('cy', c[1]).attr('r', Math.abs(c[1] - e[1]))
+        .attr('fill', 'none').attr('stroke', '#FFFFFF').attr('stroke-width', 2.5).attr('stroke-dasharray', '7 5');
+    }
+    function loadMission(i){
+      mi = i; locked = false;
+      var m = MISSIONS[i];
+      document.getElementById('mission-count').textContent = 'Mission ' + (i + 1) + ' of ' + MISSIONS.length + ' · ' + m.size + ' MW';
+      document.getElementById('m-title').textContent = m.title;
+      document.getElementById('m-brief').textContent = m.brief;
+      document.getElementById('m-goal').innerHTML = '<strong>Goal:</strong> get both meters to ' + m.target + '% or higher. ' +
+        'Reach ' + (m.target + 10) + '% for three stars. If no spot can do it, say so.';
+      document.getElementById('play-card').hidden = false;
+      document.getElementById('result-card').hidden = true;
+      if (m.area){ pos = {lon: m.area[1], lat: m.area[2]}; }
+      renderDots(); drawArea(); paint(); update();
+    }
+
+    function townHall(scores){
+      return PEOPLE.filter(function(pp){ return byKey[pp.key] && scores[pp.key] != null; }).map(function(pp){
+        var s = scores[pp.key], line, mood, mc;
+        if (s >= 6.5){ line = pp.good; mood = 'Happy'; mc = 'background:#DCEFE6;color:#1F4A3C'; }
+        else if (s >= 4){ line = pp.mid; mood = 'Unsure'; mc = 'background:#FFF0D1;color:#7A4F0E'; }
+        else { line = pp.bad; mood = 'Upset'; mc = 'background:#F8DCD5;color:#7A2716'; }
+        var initials = pp.name.replace('Mr. ', '').slice(0, 1);
+        return '<div class="person"><div class="avatar" style="background:' + pp.color + '" aria-hidden="true">' + initials + '</div>' +
+               '<div><div class="who"><strong style="color:var(--ink)">' + esc(pp.name) + '</strong>, ' + esc(pp.role) +
+               '<span class="mood" style="' + mc + '">' + mood + '</span></div><div class="say">"' + esc(line) + '"</div></div></div>';
+      }).join('');
+    }
+
+    function showResult(stars, verdict, hallHTML){
+      locked = true;
+      document.getElementById('play-card').hidden = true;
+      document.getElementById('result-card').hidden = false;
+      document.getElementById('r-stars').innerHTML = renderStars(stars);
+      document.getElementById('r-stars').setAttribute('aria-label', stars + ' of 3 stars');
+      document.getElementById('r-verdict').innerHTML = verdict;
+      document.getElementById('r-hall').innerHTML = hallHTML || '<p class="small">No town hall this time.</p>';
+      document.getElementById('next').textContent = mi < MISSIONS.length - 1 ? 'Next mission' : 'Back to mission 1';
+      saveStars(stars);
+      document.getElementById('result-card').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
+
+    document.getElementById('build').addEventListener('click', function(){
+      if (!current) return;
+      var m = MISSIONS[mi], r = meters(current.properties, m, cooling);
+      if (r.sup == null || r.nei == null) return;
+      var low = Math.min(r.sup, r.nei), stars = low >= m.target + 10 ? 3 : low >= m.target ? 2 : 1;
+      var which = r.sup < r.nei ? 'Supporters' : 'Neighbors';
+      var verdict = stars === 3 ? '<strong>Excellent!</strong> Both sides are well above the goal.'
+                  : stars === 2 ? '<strong>Mission complete.</strong> Both sides reach the goal.'
+                  : '<strong>Built, but ' + which + ' are below the goal.</strong> Try another spot or a different cooling system.';
+      verdict += ' Supporters ' + Math.round(r.sup) + '%, Neighbors ' + Math.round(r.nei) + '%. ';
+      verdict += cooling === 'water' ? 'Water cooling saved electricity but used more water.' : 'Air cooling saved water but used more electricity.';
+      showResult(stars, verdict, townHall(r.scores));
+    });
+
+    document.getElementById('say-no').addEventListener('click', function(){
+      var m = MISSIONS[mi], best = bestFor(m);
+      if (!best || best.low < m.target){
+        showResult(3, '<strong>You\'re right.</strong> No spot ' + (m.area ? 'in this area ' : '') + 'gets both sides to ' + m.target +
+          '%, even with the best cooling choice. Sometimes the honest answer is "not here," and saying so is part of good planning.' +
+          (best ? ' The closest anywhere reached ' + Math.round(best.low) + '%.' : ''), '');
+      } else {
+        var where = placeName(best.f._pt[0], best.f._pt[1]);
+        showResult(0, '<strong>Not quite.</strong> There is a spot that works: try looking ' + esc(where.replace(/^In /, 'in ')) +
+          ' with ' + (best.cool === 'water' ? 'water' : 'air') + ' cooling.', '');
+      }
+    });
+
+    document.getElementById('retry').addEventListener('click', function(){
+      locked = false;
+      document.getElementById('result-card').hidden = true;
+      document.getElementById('play-card').hidden = false;
+      updatePlay();
+    });
+    document.getElementById('next').addEventListener('click', function(){ loadMission((mi + 1) % MISSIONS.length); });
+
+    function setCooling(c){
+      cooling = c;
+      document.getElementById('cool-water').setAttribute('aria-pressed', c === 'water' ? 'true' : 'false');
+      document.getElementById('cool-air').setAttribute('aria-pressed', c === 'air' ? 'true' : 'false');
+      paint(); update();
+    }
+    document.getElementById('cool-water').addEventListener('click', function(){ setCooling('water'); });
+    document.getElementById('cool-air').addEventListener('click', function(){ setCooling('air'); });
+
+    /* ---------- modes ---------- */
+    function setMode(m){
+      mode = m;
+      var isM = m === 'missions';
+      document.getElementById('mode-explore').setAttribute('aria-pressed', isM ? 'false' : 'true');
+      document.getElementById('mode-missions').setAttribute('aria-pressed', isM ? 'true' : 'false');
+      document.getElementById('explore-card').hidden = isM;
+      document.getElementById('score-card').hidden = isM;
+      document.getElementById('mission-card').hidden = !isM;
+      document.getElementById('play-card').hidden = !isM;
+      document.getElementById('result-card').hidden = true;
+      document.getElementById('legend-lo').textContent = isM ? 'Less agreement' : 'Worse fit';
+      document.getElementById('legend-hi').textContent = isM ? 'More agreement' : 'Better fit for your values';
+      locked = false;
+      if (isM) loadMission(mi); else { drawArea(); paint(); update(); }
+    }
+    document.getElementById('mode-explore').addEventListener('click', function(){ setMode('explore'); });
+    document.getElementById('mode-missions').addEventListener('click', function(){ setMode('missions'); });
+
+
+    /* ---------- most balanced spot (explore) ---------- */
+    document.getElementById('find-best').addEventListener('click', function(){
+      var note = document.getElementById('best-note');
+      var active = values.filter(function(v){ return picks[v.key]; });
+      if (!active.length){ note.textContent = 'Pick at least one value first.'; return; }
+      var best = null, bestScore = -1;
+      fc.features.forEach(function(f){
+        if (!f._pt) return;
+        var scores = [];
+        active.forEach(function(v){ var x = num(f.properties['score_' + v.key]); if (x != null) scores.push(x); });
+        if (scores.length < active.length) return;
+        var avg = scores.reduce(function(a, b){ return a + b; }, 0) / scores.length;
+        var balanced = 0.5 * avg + 0.5 * Math.min.apply(null, scores);   // good overall AND no deal-breakers
+        if (balanced > bestScore){ bestScore = balanced; best = f; }
+      });
+      if (!best){ note.textContent = 'No place has data for all your picks.'; return; }
+      pos = {lon: best._pt[0], lat: best._pt[1]};
+      update();
+      note.textContent = 'Find the best spot based on my picks: ' + document.getElementById('place').textContent + ' (balance score ' + bestScore.toFixed(1) + ' of 10)';
+    });
+
+    /* ---------- dragging ---------- */
+    var box = document.getElementById('mapbox'), node = svg.node(), dragging = false, raf = 0, pending = null;
+    function toLonLat(e){ return proj.invert(d3.pointer(e, node)); }
+    function moveTo(ll){
+      if (locked || !ll || !findTract(ll[0], ll[1])) return;
+      pos = {lon: ll[0], lat: ll[1]}; update();
+    }
+    function schedule(ll){ pending = ll; if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; moveTo(pending); }); }
+    box.addEventListener('pointerdown', function(e){
+      if (locked) return;
+      dragging = true; box.classList.add('dragging');
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      schedule(toLonLat(e)); e.preventDefault();
+    });
+    box.addEventListener('pointermove', function(e){ if (dragging) schedule(toLonLat(e)); });
+    function end(){ dragging = false; box.classList.remove('dragging'); }
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    icon.on('keydown', function(e){
+      var s = 0.06, lon = pos.lon, lat = pos.lat;
+      if (e.key === 'ArrowLeft') lon -= s; else if (e.key === 'ArrowRight') lon += s;
+      else if (e.key === 'ArrowUp') lat += s * 0.78; else if (e.key === 'ArrowDown') lat -= s * 0.78; else return;
+      e.preventDefault(); moveTo([lon, lat]);
+    });
+    JUMPS.forEach(function(j){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-o'; b.textContent = j[0];
+      b.addEventListener('click', function(){ moveTo([j[1], j[2]]); });
+      document.getElementById('jumps').appendChild(b);
+    });
+
+    showTotals();
+    paint(); update();
+    //if (location.hash === '#missions') setMode('missions');   // "Play the missions" link from the home page
+  }
+})();
+</script>
+</body>
+</html>
