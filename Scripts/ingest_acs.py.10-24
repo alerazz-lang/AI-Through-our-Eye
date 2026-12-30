@@ -1,0 +1,129 @@
+"""
+ingest_acs.py  -  Plugged In: Colorado
+Downloads Census data for every census tract in Colorado and saves it.
+
+What it gets (2020-2024 American Community Survey, 5-year estimates):
+  - total people
+  - kids under 18
+  - median household income
+  - homes that are rented vs. owned
+
+How to run (from the project folder):
+  1. Install the tools once:   pip install requests pandas
+  2. Set your API key (see the comments under STEP 1 below)
+  3. Run:                      python scripts/ingest_acs.py
+
+It creates two files:
+  data/raw/acs_2024_tracts_raw.csv        <- exactly what the Census sent (never edit)
+  data/processed/acs_tracts.csv           <- cleaned, with easy column names
+"""
+
+import os
+import sys
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+# ---------------------------------------------------------------------------
+# STEP 1: Your Census API key
+# ---------------------------------------------------------------------------
+# The script reads your key from an "environment variable" so the key is never
+# written inside the code (that keeps it private if you share or upload this file).
+#
+#   Mac (Terminal):        export CENSUS_API_KEY="paste-your-key-here"
+#   Windows (PowerShell):  $env:CENSUS_API_KEY="paste-your-key-here"
+#
+# Type that in the same window right before running the script.
+API_KEY = os.environ.get("CENSUS_API_KEY")
+if not API_KEY:
+    sys.exit("No API key found. Set CENSUS_API_KEY first (see STEP 1 in this file).")
+
+# ---------------------------------------------------------------------------
+# STEP 2: What to ask the Census for
+# ---------------------------------------------------------------------------
+YEAR = 2024          # the 2020-2024 5-year estimates (released Jan 2026)
+STATE_FIPS = "08"    # Colorado's state code
+
+# Census variable codes -> the names we want to use.
+VARIABLES = {
+    "B01001_001E": "people_total",
+    # Kids under 18 = boys (under 5, 5-9, 10-14, 15-17) + girls (same ages)
+    "B01001_003E": "m_under5", "B01001_004E": "m_5to9",
+    "B01001_005E": "m_10to14", "B01001_006E": "m_15to17",
+    "B01001_027E": "f_under5", "B01001_028E": "f_5to9",
+    "B01001_029E": "f_10to14", "B01001_030E": "f_15to17",
+    "B19013_001E": "median_household_income",
+    "B25003_001E": "homes_total",        # occupied homes
+    "B25003_003E": "homes_rented",       # renter-occupied homes
+}
+
+URL = f"https://api.census.gov/data/{YEAR}/acs/acs5"
+params = {
+    "get": "NAME," + ",".join(VARIABLES.keys()),
+    "for": "tract:*",
+    "in": f"state:{STATE_FIPS}",
+    "key": API_KEY,
+}
+
+# ---------------------------------------------------------------------------
+# STEP 3: Ask the Census and save the raw answer
+# ---------------------------------------------------------------------------
+print(f"Asking the Census for {YEAR} data on every Colorado tract...")
+response = requests.get(URL, params=params, timeout=60)
+
+if response.status_code != 200:
+    print("The Census API returned an error:")
+    print(response.text[:500])
+    sys.exit("Check that your API key is activated (click the link in the Census email).")
+
+rows = response.json()                 # a list of lists; the first list is the header
+raw = pd.DataFrame(rows[1:], columns=rows[0])
+
+Path("data/raw").mkdir(parents=True, exist_ok=True)
+raw.to_csv("data/raw/acs_2024_tracts_raw.csv", index=False)
+print(f"Saved raw file: {len(raw)} tracts")
+
+# ---------------------------------------------------------------------------
+# STEP 4: Clean it up
+# ---------------------------------------------------------------------------
+df = raw.rename(columns=VARIABLES)
+
+# GEOID = state (2 digits) + county (3) + tract (6) = 11 digits.
+# Keep it as TEXT so the leading "08" never disappears.
+df["GEOID"] = df["state"] + df["county"] + df["tract"]
+
+# Turn the numbers from text into real numbers.
+for col in VARIABLES.values():
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+    # The Census uses big negative numbers (like -666666666) to mean "no data".
+    df.loc[df[col] < 0, col] = float("nan")
+
+kid_cols = ["m_under5", "m_5to9", "m_10to14", "m_15to17",
+            "f_under5", "f_5to9", "f_10to14", "f_15to17"]
+df["kids_under18"] = df[kid_cols].sum(axis=1)
+
+# Share of homes that are rented (0 to 100). Tracts with no homes get blank.
+df["pct_rented"] = (df["homes_rented"] / df["homes_total"] * 100).round(1)
+df.loc[df["homes_total"] == 0, "pct_rented"] = float("nan")
+
+clean = df[["GEOID", "NAME", "county", "people_total", "kids_under18",
+            "median_household_income", "homes_total", "homes_rented", "pct_rented"]]
+
+Path("data/processed").mkdir(parents=True, exist_ok=True)
+clean.to_csv("data/processed/acs_tracts.csv", index=False)
+
+# ---------------------------------------------------------------------------
+# STEP 5: Quick checks - read these and make sure they look sensible
+# ---------------------------------------------------------------------------
+print("\n--- CHECKS ---")
+print(f"Tracts:                          {len(clean)}   (expect about 1,400)")
+print(f"Total people in Colorado:        {int(clean['people_total'].sum()):,}   (expect about 5.8 million)")
+print(f"Total kids under 18:             {int(clean['kids_under18'].sum()):,}")
+print(f"Tracts with no income data:      {clean['median_household_income'].isna().sum()}")
+print(f"Tracts with zero people:         {(clean['people_total'] == 0).sum()}   (parks, airports, etc.)")
+print(f"Every GEOID is 11 characters:    {clean['GEOID'].str.len().eq(11).all()}")
+print("\nFirst 5 rows:")
+print(clean.head().to_string(index=False))
+print("\nSaved: data/processed/acs_tracts.csv")
+print("Don't forget to add a row to sources_log.csv!")

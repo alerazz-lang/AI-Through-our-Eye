@@ -1,0 +1,301 @@
+Plant_Code,Plant_Name,Utility_Na,City,County,PrimSource,Install_MW,Total_MW,Latitude,Longitude,Period
+460,Pueblo,"Black Hills Colorado Electric, LLC",Pueblo,Pueblo,petroleum,8.0,8.0,38.2667,-104.6144,202502
+464,Alamosa,Public Service Co of Colorado,Alamosa,Alamosa,petroleum,53.2,27.0,37.4594,-105.8947,202502
+466,Boulder Canyon Hydro,Boulder City of,Boulder,Boulder,hydroelectric,5.0,5.0,40.004725,-105.332495,202502
+467,Cabin Creek,Public Service Co of Colorado,Georgetown,Clear Creek,pumped storage,300.0,340.0,39.6551,-105.7088,202502
+469,Cherokee,Public Service Co of Colorado,Denver,Adams,natural gas,1006.4,886.0,39.807275,-104.964548,202502
+470,Comanche (CO),Public Service Co of Colorado,Pueblo,Pueblo,coal,1252.8,1085.0,38.2081,-104.5747,202502
+471,Fruita,Public Service Co of Colorado,Grand Junction,Mesa,natural gas,26.6,14.0,39.1364,-108.7347,202502
+472,Georgetown Hydro,Public Service Co of Colorado,Georgetown,Clear Creek,hydroelectric,1.2,1.6,39.6919,-105.6978,202502
+474,Salida,Public Service Co of Colorado,Salida,Chaffee,hydroelectric,0.6,0.6,38.53419,-106.182003,202502
+476,Shoshone (CO),Public Service Co of Colorado,Glenwood Springs,Garfield,hydroelectric,14.4,15.0,39.57013,-107.226876,202502
+477,Valmont,Public Service Co of Colorado,Boulder,Boulder,natural gas,59.3,43.0,40.0195,-105.202,202502
+492,South Plant,City of Colorado Springs - (CO),Colorado Springs,El Paso,natural gas,245.1,150.0,38.824444,-104.833333,202502
+493,George Birdsall,City of Colorado Springs - (CO),Colorado Springs,El Paso,natural gas,61.1,54.0,38.881389,-104.816944,202502
+494,Manitou Springs,City of Colorado Springs - (CO),Manitou Spring,El Paso,hydroelectric,5.6,5.5,38.855556,-104.933056,202502
+495,Ruxton Park,City of Colorado Springs - (CO),Manitou Spring,El Paso,hydroelectric,1.0,1.0,38.841354,-104.973802,202502
+502,Holly,Town of Holly - (CO),Holly,Prowers,petroleum,2.9,2.7,38.032717,-102.073659,202502
+504,Julesburg,City of Julesburg - (CO),Julesburg,Sedgwick,petroleum,2.8,2.2,40.9505,-102.2795,202502
+507,Las Animas,City of Las Animas - (CO),Las Animas,Bent,petroleum,5.6,5.1,38.0647,-103.2159,202502
+508,Lamar Plant,City of Lamar - (CO),Lamar,Prowers,wind,8.0,7.5,38.033327,-102.537915,202502
+511,Trinidad (CO),City of Trinidad - (CO),Trinidad,Las Animas,petroleum,9.2,9.2,37.178979,-104.487492,202502
+512,Blue Mesa,U S Bureau of Reclamation,Gunnison,Gunnison,hydroelectric,86.4,86.4,38.453191,-107.337483,202502
+513,Estes,U S Bureau of Reclamation,Estes Park,Larimer,hydroelectric,45.0,51.6,40.376771,-105.509665,202502
+514,Morrow Point,U S Bureau of Reclamation,Montrose,Montrose,hydroelectric,173.2,173.2,38.451753,-107.539299,202502
+515,Big Thompson,U S Bureau of Reclamation,Loveland,Larimer,hydroelectric,4.5,5.2,40.421031,-105.223804,202502
+516,Green Mountain,U S Bureau of Reclamation,Kremmling,Summit,hydroelectric,26.0,26.0,39.878805,-106.332725,202502
+517,Marys Lake,U S Bureau of Reclamation,Estes Park,Larimer,hydroelectric,8.1,9.3,40.34408,-105.534308,202502
+518,Flatiron,U S Bureau of Reclamation,Loveland,Larimer,hydroelectric,94.5,94.5,40.364996,-105.236032,202502
+519,Pole Hill,U S Bureau of Reclamation,Loveland,Larimer,hydroelectric,38.2,38.2,40.365056,-105.325074,202502
+520,Lower Molina,U S Bureau of Reclamation,Molina,Mesa,hydroelectric,5.6,5.6,39.19366,-108.044088,202502
+521,Upper Molina,U S Bureau of Reclamation,Molina,Mesa,hydroelectric,9.9,9.9,39.143808,-108.004777,202502
+525,Hayden,Public Service Co of Colorado,Hayden,Routt,coal,465.4,441.0,40.4856,-107.185,202502
+6021,Craig (CO),"Tri-State G & T Assn, Inc",Craig,Moffat,coal,1427.6,1285.0,40.4627,-107.5912,202502
+6112,Fort St Vrain,Public Service Co of Colorado,Platteville,Weld,natural gas,1148.5,1022.0,40.2461,-104.8742,202502
+6159,Crystal,U S Bureau of Reclamation,Montrose,Montrose,hydroelectric,28.0,35.0,38.510573,-107.625335,202502
+6206,Tacoma,Public Service Co of Colorado,Durango,La Plata,hydroelectric,4.6,4.6,37.52372,-107.782786,202502
+6207,Ames Hydro,Public Service Co of Colorado,Ophir,San Miguel,hydroelectric,3.6,2.8,37.866,-107.8831,202502
+6208,Mount Elbert,U S Bureau of Reclamation,Twin Lakes,Lake,pumped storage,200.0,230.0,39.094197,-106.352331,202502
+6248,Pawnee,Public Service Co of Colorado,Brush,Morgan,coal,552.3,505.0,40.2217,-103.6803,202502
+6516,Rocky Ford,"Black Hills Colorado Electric, LLC",Rocky Ford,Otero,petroleum,10.0,10.0,38.0492,-103.7136,202502
+6619,Burlington (CO),"Tri-State G & T Assn, Inc",Burlington,Kit Carson,petroleum,129.4,100.0,39.3561,-102.2431,202502
+6761,Rawhide,Platte River Power Authority,Wellington,Larimer,natural gas,800.4,668.0,40.860905,-105.021207,202502
+7233,Tesla,City of Colorado Springs - (CO),Colorado Springs,El Paso,hydroelectric,26.6,28.0,38.973655,-104.901141,202502
+50435,Sugarloaf Hydro Plant,"Eagle Creek Renewable Energy, LLC",Leadville,Lake,hydroelectric,2.5,2.5,39.252672,-106.374808,202502
+50707,JM Shafer Generating Station,"Tri-State G & T Assn, Inc",Ft. Lupton,Weld,natural gas,396.9,272.0,40.0986,-104.7736,202502
+54142,Hillcrest Pump Station,Denver City & County of,Denver,Denver,hydroelectric,2.0,2.0,39.6419,-104.9138,202502
+54372,University of Colorado,University of Colorado,Boulder,Boulder,natural gas,33.0,31.0,40.00759,-105.269204,202502
+7372,McPhee,U S Bureau of Reclamation,Cortez,Montezuma,hydroelectric,1.2,1.2,37.57522,-108.574002,202502
+7373,Towaoc,U S Bureau of Reclamation,Cortez,Montezuma,hydroelectric,11.4,11.4,37.429538,-108.574871,202502
+7458,Basalt,City of Aspen- (CO),Aspen,Eagle,hydroelectric,5.0,4.5,39.363056,-106.821944,202502
+7995,Airport Industrial,"Black Hills Colorado Electric, LLC",Pueblo,Pueblo,petroleum,10.0,10.0,38.2844,-104.5308,202502
+8067,Fort Lupton,Public Service Co of Colorado,Ft. Lupton,Weld,natural gas,100.8,88.0,40.0922,-104.796,202502
+8100,Springfield (CO),City of Springfield - (CO),Springfield,Baca,petroleum,2.7,2.7,37.4028,-102.6217,202502
+8219,Ray D Nixon,City of Colorado Springs - (CO),Fountain,El Paso,coal,282.6,255.0,38.633451,-104.70577,202502
+10003,Colorado Energy Nations Company,Molson Coors USA LLC,Golden,Jefferson,natural gas,35.0,40.0,39.7606,-105.215,202502
+10070,Foothills Hydro Plant,Denver City & County-Foothills,Littleton,Douglas,hydroelectric,3.1,3.1,39.4588,-105.0657,202502
+10081,Strontia Springs Hydro Plant,Denver City & County of,Littleton,Douglas,hydroelectric,1.0,1.0,39.4326,-105.1263,202502
+10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,Denver,Denver,biomass,15.0,9.8,39.8078,-104.9542,202502
+10421,Dillon Hydro Plant,Denver City & County of,Summit,Summit,hydroelectric,1.8,1.8,39.6208,-106.0662,202502
+10422,Williams Fork Hydro Plant,Denver City & County of,Parshall,Grand,hydroelectric,3.5,3.5,40.035,-106.2053,202502
+10423,North Fork Hydro Plant,Denver City & County of,Grant,Park,hydroelectric,5.5,5.5,39.4616,-105.677,202502
+10424,Gross Hydro Plant,Denver City & County of,Boulder,Jefferson,hydroelectric,8.0,8.0,39.9456,-105.3565,202502
+10682,Brush Generation Facility,Brush Power LLC,Brush,Morgan,natural gas,273.4,267.0,40.2415,-103.631,202502
+50205,Williams Ignacio Natural Gas Plant,Harvest Midstream Co,Durango,La Plata,other,6.1,6.1,37.145556,-107.784722,202502
+50206,Vallecito Hydroelectric,Ptarmigan Res & Engy Inc,Bayfield,La Plata,hydroelectric,5.8,5.8,37.377715,-107.578745,202502
+50267,Redlands Water & Power,Redlands Water & Power Company,Grand Junction,Mesa,hydroelectric,1.4,1.4,39.067347,-108.592791,202502
+54630,American Gypsum Cogeneration,Eagle Materials Co LLC,Gypsum,Eagle,natural gas,9.6,7.6,39.648565,-106.949394,202502
+54679,Boulder City Lakewood Hydro,Boulder City of,Boulder,Boulder,hydroelectric,3.5,3.5,40.0111,-105.3347,202502
+54680,Boulder City Betasso Hydro Plant,Boulder City of,Boulder,Boulder,hydroelectric,3.0,3.0,40.0111,-105.3347,202502
+54729,Taylor Draw Hydroelectric Facility,Rio Blanco Water Conserv Dist,Rangely,Rio Blanco,hydroelectric,2.3,2.0,40.106269,-108.711161,202502
+55127,Manchief Electric Generating Station,Public Service Co of Colorado,Brush,Morgan,natural gas,300.0,250.0,40.217143,-103.68504,202502
+55200,Arapahoe Combustion Turbine Project,"SWG Arapahoe, LLC",Denver,Denver,natural gas,194.0,122.5,39.6692,-105.0018,202502
+55207,Valmont Combustion Turbine Project,Public Service Co of Colorado,Boulder,Boulder,natural gas,142.2,76.0,40.0205,-105.2009,202502
+55283,Front Range Power Plant,City of Colorado Springs - (CO),Fountain,El Paso,natural gas,554.3,460.0,38.6281,-104.7069,202502
+55453,Fountain Valley Power Facility,Fountain Valley Power LLC,Fountain,El Paso,natural gas,228.0,234.0,38.5569,-104.6875,202502
+55504,Limon Generating Station,"Tri-State G & T Assn, Inc",Limon,Lincoln,natural gas,154.2,134.0,39.2038,-103.7005,202502
+55505,Frank Knutson,"Tri-State G & T Assn, Inc",Commerce City,Adams,natural gas,154.2,134.0,39.941129,-104.682015,202502
+55645,Blue Spruce Energy Center,Public Service Co of Colorado,Aurora,Adams,natural gas,397.8,264.0,39.747875,-104.681404,202502
+55650,Plains End,Plains End Operating Services LLC,Arvada,Jefferson,natural gas,114.0,110.0,39.857499,-105.225967,202502
+55741,Ridge Crest Wind Partners,Terra-Gen Operating Co-Wind,Peetz,Logan,wind,29.7,29.7,40.945911,-103.162028,202502
+55835,Rocky Mountain Energy Center,Public Service Co of Colorado,Keenesburg,Weld,natural gas,685.1,592.0,40.0908,-104.5953,202502
+55931,Boulder City Silver Lake Hydro,Boulder City of,Boulder,Boulder,hydroelectric,3.3,3.3,39.991311,-105.50003,202502
+56173,Colorado Green Holdings LLC,Avangrid Power LLC,Lamar,Prowers,wind,162.0,162.0,37.7033,-102.6231,202502
+56320,Spring Canyon,Invenergy Services LLC,Peetz,Logan,wind,60.0,60.0,40.983,-102.9647,202502
+56371,Cedar Creek Wind,"Leeward Asset Management, LLC",Grover,Weld,wind,300.5,300.5,40.8944,-104.0206,202502
+56445,Spindle Hill Energy Center,Invenergy Services LLC,Fort Lupton,Weld,natural gas,420.0,270.0,40.092192,-104.887844,202502
+56460,Twin Buttes Wind Project,Avangrid Power LLC,Lamar,Bent,wind,75.0,75.0,37.6735,-102.8622,202502
+56481,SunE Alamosa,SunE Alamosa1 LLC,Hooper,Alamosa,solar,8.2,5.5,37.690304,-105.880501,202502
+56516,Plains End II LLC,Plains End Operating Services LLC,Arvada,Jefferson,natural gas,117.6,111.4,39.8586,-105.2256,202502
+56530,DADS Gas Recovery,WM Renewable Energy LLC,Aurora,Arapahoe,biomass,3.2,3.2,39.6522,-104.7161,202502
+56563,Peetz Table Wind Energy,FPL Peetz Table Wind Energy,Peetz,Logan,wind,199.5,199.5,40.986,-103.436,202502
+56613,Logan Wind Energy,Logan Wind Energy LLC,Peetz,Logan,wind,201.0,201.0,40.941,-103.259,202502
+56815,Denver Int Airport,MMA DAS Power,Denver,Denver,solar,1.9,1.9,39.836789,-104.697149,202502
+57507,RV CSU Power II LLC,RV CSU Power II LLC,Fort Collins,Larimer,solar,3.0,3.0,40.592841,-105.147097,202502
+57509,Carson Solar I,Carson Solar 1 LLC,Colorado Springs,El Paso,solar,2.0,1.5,38.7228,-104.7817,202502
+57554,AFA Solar Farm,Solar Star Colorado II LLC,Colorado Springs,El Paso,solar,5.5,5.5,38.957901,-104.806627,202502
+57643,"Vestas Towers America, Inc.","CS Wind America, Inc.",Pueblo,Pueblo,wind,1.8,1.8,38.1728,-104.62,202502
+57645,City & County of Denver at Denver Int'l,"Denver Airport Solar, LLC",Denver,Denver,solar,3.4,3.4,39.904133,-104.654183,202502
+57681,City of Boulder WWTP,"SunE NLB-2, LLC",Boulder,Boulder,solar,1.0,0.9,40.048025,-105.180327,202502
+57980,Busch Ranch Wind Energy Farm,"Black Hills Colorado Electric, LLC",Walsenburg,Huerfano,wind,29.0,29.0,37.801111,-104.491944,202502
+58081,Western Sugar Coop- Ft Morgan,Western Sugar Cooperative,Fort Morgan,Morgan,natural gas,3.0,3.0,40.263,-103.8069,202502
+58126,Limon Wind I,Limon,Limon,Lincoln,wind,200.0,200.0,39.380975,-103.573236,202502
+58127,Limon Wind II,Limon,Limon,Lincoln,wind,200.0,200.0,39.341389,-103.581111,202502
+58481,CSU Pueblo,"Scale Sustainable I, LLC",Pueblo,Pueblo,solar,1.0,1.0,38.306111,-104.58,202502
+58547,SMPA Solar 1 Community Solar,"San Miguel Power Assn, Inc",Bedrock,Montrose,solar,1.0,1.0,38.2725,-108.785556,202502
+58548,Huerfano River Wind,"Huerfano River Wind, LLC",Walsenburg,Huerfano,wind,8.0,8.0,37.772222,-104.832222,202502
+56922,WWRF Solar Plant,SunE U6 Holdings LLC,Rifle,Garfield,solar,1.5,1.3,39.522904,-107.81341,202502
+56998,Pueblo Airport Generating Station,Black Hills Service Company LLC,Pueblo,Pueblo,natural gas,440.0,408.0,38.320833,-104.52639,202502
+57141,RV CSU Power LLC,RV CSU Power LLC,Fort Collins,Larimer,solar,1.9,1.9,40.591099,-105.145904,202502
+57174,Colorado Highlands Wind,Colorado Highlands Wind LLC,Fleming,Logan,wind,96.1,96.1,40.756944,-102.743055,202502
+57210,Cedar Creek II,AE Power Services LLC,New Raymer,Weld,wind,248.3,248.3,40.9475,-103.783889,202502
+57244,Kit Carson Windpower,Duke Energy Renewables Services,Burlington,Kit Carson,wind,51.0,51.0,39.3383,-102.3533,202502
+57290,Northern Colorado Wind LLC,Northern Colorado Wind LLC,Peetz,Logan,wind,174.3,174.3,40.9881,-102.8969,202502
+57315,Cedar Point Wind,Cedar Point LLC,Limon,Lincoln,wind,252.0,252.0,39.421787,-103.67814,202502
+57317,San Luis Valley Solar Ranch,Avangrid Power LLC,Mosca,Alamosa,solar,35.0,35.0,37.694535,-105.927622,202502
+57368,Alamosa Solar,Solar of Alamosa LLC,Mosca,Alamosa,solar,30.0,30.0,37.598579,-105.955832,202502
+57377,Greater Sandhill I,Greater Sandhill I LLC,Mosca,Alamosa,solar,19.0,19.0,37.685467,-105.8909,202502
+58574,Eagle Valley Clean Energy LLC Biomass,Eagle Valley Clean Energy LLC,Gypsum,Eagle,biomass,12.6,12.6,39.648056,-106.943056,202502
+58622,Carter Hydro,Northern Colorado Water Conservancy District,Berthoud,Larimer,hydroelectric,2.6,2.6,40.324167,-105.208889,202502
+58769,Spring Canyon Expansion Wind Energy Ctr,Spring Canyon Expansion LLC,Peetz,Logan,wind,62.6,62.6,40.964167,-103.077222,202502
+58783,South Canal Hydro-1,Delta-Montrose Electric Association,Montrose,Montrose,hydroelectric,4.0,3.8,38.483333,-107.755,202502
+58784,South Canal Hydro-3,Delta-Montrose Electric Association,Montrose,Montrose,hydroelectric,3.5,3.3,38.470278,-107.771389,202502
+58901,Tri-County Water Hydropower Project,Tri-County Water Conservancy District,Ridgway,Ouray,hydroelectric,8.0,8.0,38.239167,-107.758056,202502
+59083,Limon III Wind LLC,Limon,Limon,Lincoln,wind,200.6,200.6,39.353333,-103.474167,202502
+59143,Front Range Project,Timberline Energy LLC,Erie,Weld,biomass,4.8,4.6,40.029444,-105.004722,202502
+59144,Brighton PV Solar Plant,Hangar 160 LLC,Brighton,Adams,solar,1.8,1.8,39.9825,-104.940833,202502
+59198,Sterling PV 3,Greenbacker Renewable Energy Corporation,Sterling,Logan,solar,1.6,1.6,40.6316,-103.194694,202502
+59199,Mesa PV1,Greenbacker Renewable Energy Corporation,Grand Junction,Mesa,solar,1.6,1.6,39.0672,-108.509139,202502
+59239,Eagle Springs Solar LLC,Eagle Springs Solar LLC,Silt,Garfield,solar,1.0,1.0,39.526111,-107.696111,202502
+59462,Denver Intl Airport IV Solar,Denver Int'l Airport IV Solar,Denver,Denver,solar,1.5,1.5,39.902697,-104.673935,202502
+59656,Comanche Solar,Onward Energy,Pueblo,Pueblo,solar,120.0,120.0,38.205278,-104.566667,202502
+59742,Sunnyside Ranch Community Solar Array,"Holy Cross Electric Assn, Inc",Carbondale,Garfield,solar,1.5,1.5,39.415027,-107.157188,202502
+59807,Airport 1 Solar (DIA),Greenbacker Renewable Energy Corporation,Denver,Denver,solar,1.5,1.5,39.899455,-104.674809,202502
+59848,Pikes Peak Solar Garden 1 LLC CSG,Pikes Peak Solar Garden 1 LLC,Colorado Springs,El Paso,solar,2.0,2.0,38.7745,-104.7458,202502
+59849,Adams Community Solar Garden LLC,Adams Community Solar Garden LLC,Watkins,Adams,solar,1.2,1.2,39.7876,-104.5859,202502
+59850,Adams Community Solar Garden III LLC,Adams Community Solar Garden III LLC,Watkins,Adams,solar,1.2,1.2,39.7867,-104.5877,202502
+59974,Golden West Power Partners LLC,"Golden West Power Partners, LLC",Calhan,El Paso,wind,250.0,250.0,38.935,-104.212,202502
+59975,Carousel Wind Farm LLC,"Carousel Wind Farm, LLC",Burlington,Kit Carson,wind,150.0,150.0,39.334,-102.173,202502
+60008,Hooper Solar,"Solar Star Colorado III, LLC",Mosca,Alamosa,solar,52.0,52.0,37.691863,-105.990812,202502
+60023,SR Jenkins Ft Lupton,"SR Jenkins, LLC",Ft. Lupton,Weld,solar,13.0,13.0,40.081444,-104.746661,202502
+60119,Granby Hydro,Northern Water Hydropower Enterprise,Granby,Grand,hydroelectric,1.2,1.2,40.1464,-105.8683,202502
+60143,Peak View Wind Farm,"Black Hills Colorado Electric, LLC",Walsenburg,Huerfano,wind,60.8,60.8,37.710444,-104.505464,202502
+60247,Valley View Solar,"SR Clinch, LLC",Greeley,Weld,solar,4.0,4.0,40.418786,-104.891944,202502
+60248,Skylark,"SR Clinch, LLC",Severance,Weld,solar,4.0,4.0,40.577889,-104.894792,202502
+60283,SR Mavericks,"SR Mavericks, LLC",Mead,Weld,solar,7.8,7.8,40.23,-105.03,202502
+60304,"San Isabel Solar, LLC","San Isabel Solar, LLC",Trinidad,Las Animas,solar,30.0,30.0,37.372,-104.843,202502
+60320,Jeffco Community Solar Gardens LLC,SunShare Management,Arvada,Jefferson,solar,1.2,1.2,39.859564,-105.149694,202502
+60351,Bison Solar LLC,Bison Solar LLC,Wellington,Larimer,solar,30.0,30.0,40.863809,-105.0111,202502
+60497,SR Skylark B,"SR Skylark B, LLC",Severance,Weld,solar,2.0,2.0,40.579472,-104.895675,202502
+60511,Clear Spring Ranch PV Project,"DG Colorado Solar, LLC",Fountain,El Paso,solar,10.0,10.0,38.602102,-104.694688,202502
+60619,Rush Creek Wind,Public Service Co of Colorado,Matheson,Elbert,wind,600.0,582.3,39.172111,-103.845358,202502
+60720,Weld 1 Community Solar Array,MN8 Energy LLC,Platteville,Weld,solar,1.5,1.5,40.232146,-104.791865,202502
+60722,Logan 1 Community Solar Array,MN8 Energy LLC,Sterling,Logan,solar,1.5,1.5,40.609968,-103.145084,202502
+60723,Conejos 1 Community Solar Array,MN8 Energy LLC,La Jara,Conejos,solar,1.5,1.5,37.195886,-105.982424,202502
+60724,Arapahoe 3 Community Solar Array,MN8 Energy LLC,Aurora,Arapahoe,solar,1.8,1.8,39.638358,-104.674249,202502
+60725,Xcel Adams 2 Community Solar Array,MN8 Energy LLC,Watkins,Adams,solar,1.5,1.5,39.784937,-104.583391,202502
+60726,Xcel Adams 1 Community Solar Array,MN8 Energy LLC,Watkins,Adams,solar,1.8,1.8,39.765479,-104.588631,202502
+60764,Victory Solar LLC,Duke Energy Renewables Services,Bennett,Adams,solar,12.8,12.8,39.795,-104.433,202502
+60801,"CEC Solar #1117, LLC","Clean Focus Renewables, Inc.",Pueblo,Pueblo,solar,1.5,1.5,38.284425,-104.523951,202502
+61040,Twin Buttes II Wind,Avangrid Power LLC,Lamar,Prowers,wind,75.0,75.0,37.773,-102.546,202502
+61189,Shavano Falls Hydro,Shavano Falls Hydro LLC,Montrose,Montrose,hydroelectric,2.8,2.8,38.491966,-108.002283,202502
+61190,Shavano Falls Hydro Drop 4,Shavano Falls Hydro LLC - Drop 4 Project,Montrose,Montrose,hydroelectric,4.8,4.5,38.450483,-107.776727,202502
+61191,Drop 5,Drop 5 Hydro LLC,Montrose,Montrose,hydroelectric,2.4,2.4,38.404377,-107.810213,202502
+63276,Mtn. Solar 1,Standard Solar,Watkins,Adams,solar,1.5,1.5,39.777621,-104.58591,202502
+63277,Mtn. Solar 2,Standard Solar,Watkins,Adams,solar,1.5,1.5,39.766772,-104.59054,202502
+63278,CO LI CSG 1 - Kamerra,Standard Solar,Watkins,Adams,solar,1.5,1.5,39.784879,-104.583391,202502
+63379,Mtn. Solar 3 CSG,Standard Solar,Brush,Morgan,solar,1.5,1.5,40.280904,-103.61911,202502
+63536,Amazon DEN2 Solar Project,Solar Star Prime 1 LLC,Aurora,Adams,solar,1.2,1.2,39.75,-104.75,202502
+63586,SR Kersey II,"SR Kersey II, LLC",Kersey,Weld,solar,1.0,1.0,40.386223,-104.554038,202502
+63587,SR Skylark C,"SR Skylark C, LLC",Windsor,Weld,solar,1.1,1.1,40.575118,-104.89577,202502
+61314,SR Kersey,"SR Kersey, LLC",Kersey,Weld,solar,3.5,3.5,40.386197,-104.55095,202502
+61425,Coyote Ridge Community Solar,"Poudre Valley REA, Inc",Fort Collins,Larimer,solar,1.5,1.5,40.500969,-105.13143,202502
+61439,Panasonic Carport Solar Hybrid,Public Service Co of Colorado,Denver,Adams,solar,2.3,2.3,39.808719,-104.781494,202502
+61462,SR Platte Solar Farm,"SR Platte, LLC",Platteville,Weld,solar,16.0,16.0,40.181742,-104.692067,202502
+61472,San Luis Solar Garden,AES Distributed Energy,Antonito,Conejos,solar,1.2,1.2,37.068132,-106.018925,202502
+61563,Denver Metro Solar,Denver Metro Solar LLC,Watkins,Adams,solar,1.6,1.6,39.759298,-104.621139,202502
+61605,San Luis Valley Solar Array,"AEP Onsite Partners, LLC",Center,Saguache,solar,2.7,2.7,37.777,-106.22,202502
+61606,Vilas Solar Array,"AEP Onsite Partners, LLC",Springfield,Baca,solar,4.0,4.0,37.384,-102.466,202502
+62224,Oak Leaf Solar XXVII LLC,Greenbacker Renewable Energy Corporation,Greely,Weld,solar,1.5,1.5,40.44,-104.64,202502
+62239,Oak Leaf Solar XXX LLC (CSG),Greenbacker Renewable Energy Corporation,Alamosa,Alamosa,solar,1.5,1.5,37.453381,-105.878021,202502
+62243,Oak Leaf Solar XXI (CSG),Greenbacker Renewable Energy Corporation,Watkins,Arapahoe,solar,1.5,1.5,39.638,-104.604,202502
+62244,Oak Leaf Solar XXXI LLC (CSG),Greenbacker Renewable Energy Corporation,Debeque,Mesa,solar,1.5,1.5,39.145,-108.32,202502
+62245,Oak Leaf Solar XXV LLC (CSG),Greenbacker Renewable Energy Corporation,Watkins,Arapahoe,solar,1.5,1.5,39.637,-104.529,202502
+62251,Oak Leaf Solar XXXII (CSG),Greenbacker Renewable Energy Corporation,Rifle,Garfield,solar,1.5,1.5,39.523,-107.815,202502
+62252,Oak Leaf Solar XXII LLC (CSG),Greenbacker Renewable Energy Corporation,Denver,Denver,solar,1.5,1.5,39.903806,-104.667473,202502
+62253,Oak Leaf Solar XXIV LLC (CSG),Greenbacker Renewable Energy Corporation,Watkins,Arapahoe,solar,1.5,1.5,39.637,-104.561,202502
+62254,Oak Leaf Solar XXVI LLC,Greenbacker Renewable Energy Corporation,Denver,Denver,solar,1.5,1.5,39.899959,-104.73453,202502
+62255,Oak Leaf Solar XXVIII LLC (CSG),Greenbacker Renewable Energy Corporation,Platteville,Weld,solar,1.5,1.5,40.237,-104.779,202502
+62256,Oak Leaf Solar XXIII LLC (CSG),Greenbacker Renewable Energy Corporation,Watkins,Adams,solar,1.5,1.5,39.80165,-104.62146,202502
+62260,Trout Creek Solar,"AEP Onsite Partners, LLC",Buena Vista,Chaffee,solar,2.0,2.0,38.8151,-106.1104,202502
+62373,I25 Battery Storage,"United Power, Inc",Longmont,Weld,batteries,4.0,4.0,40.140285,-104.978012,202502
+62376,Grazing Yak Solar,"Grazing Yak Solar, LLC",Calhan,El Paso,solar,35.0,35.0,38.977759,-104.252715,202502
+62379,Spanish Peaks Solar,Spanish Peaks Solar LLC,Trinidad,Las Animas,solar,140.0,140.0,37.378,-104.475,202502
+62445,Busch Ranch II Wind Farm,Black Hills Electric Generation LLC,Walsenburg,Huerfano,wind,59.4,59.4,37.766416,-104.42945,202502
+62489,Crossing Trails Wind Power Project LLC.,EDP Renewables North America LLC,Seibert,Kit Carson,wind,104.0,104.0,39.046623,-102.822377,202502
+62495,Palmer Solar,Duke Energy Renewables Services,Fountain,El Paso,solar,60.0,60.0,38.6299,-104.6526,202502
+62663,Gilcrest Solar,Terraform Arcadia,Platteville,Weld,solar,1.5,1.5,40.289366,-104.783613,202502
+62664,Quincy Solar,Terraform Arcadia,Watkins,Arapahoe,solar,1.5,1.5,39.63838,-104.562645,202502
+62667,Lafayette Horizon Solar CSG LLC,AES Distributed Energy,Lafayette,Boulder,solar,1.6,1.6,39.981606,-105.063747,202502
+62718,Mesa CSG 2 Massicotte,Standard Solar,Palisade,Mesa,solar,1.5,1.5,39.044814,-108.419672,202502
+62719,Mesa CSG 1 Murdock,Standard Solar,Grand Junction,Mesa,solar,1.5,1.5,39.108785,-108.64387,202502
+61752,Quincy II Solar Garden,"AEP Onsite Partners, LLC",Aurora,Arapahoe,solar,1.5,1.5,39.638409,-104.662508,202502
+61753,Imboden Solar Garden,"AEP Onsite Partners, LLC",Watkins,Adams,solar,3.0,3.0,39.786769,-104.583574,202502
+62840,"Mountain Breeze Wind, LLC","Leeward Asset Management, LLC",Grover,Weld,wind,171.7,171.7,40.960618,-104.003174,202502
+61811,Titan Solar,"Titan Solar, LLC",Deer Trail,Arapahoe,solar,50.0,50.0,39.68646,-104.01398,202502
+62877,Amazon Denver DEN3,Westbound Solar LLC,Thornton,Adams,solar,4.6,4.6,39.885061,-104.982339,202502
+61886,Bar D,Cypress Creek Renewables,Meeker,Rio Blanco,solar,4.0,4.0,39.923679,-108.462709,202502
+62952,Cheyenne Ridge Wind Farm,Public Service Co of Colorado,Cheyenne Wells,Cheyenne,wind,498.4,477.1,39.016944,-102.2113,202502
+63022,Fort Carson Battery Energy Storage Syste,"Department of the Army, Fort Carson",Fort Carson,El Paso,batteries,4.2,4.2,38.745474,-104.777675,202502
+61991,"Pioneer Solar (CO), LLC","Pioneer Solar (CO), LLC",Bennett,Adams,solar,80.0,80.0,39.761569,-104.45903,202502
+63092,Riverview Solar,"Highline Services, LLC",Sterling,Logan,solar,1.5,1.5,40.66583,-103.132442,202502
+63163,Tom Sifers Solar,"Mountain Parks Services, Inc.",Fraser,Grand,solar,1.0,1.0,39.959166,-105.846,202502
+63164,Whiskey Hill Solar,"Mountain Parks Services, Inc.",Walden,Jackson,solar,1.0,1.0,40.8125,-106.289722,202502
+64152,SR Rattlesnake,"SR Rattlesnake, LLC",Platteville,Weld,solar,6.0,6.0,40.105427,-104.413144,202502
+64200,Jack's Solar Garden,Jack's Solar Garden,Longmont,Boulder,solar,1.0,1.0,40.122552,-105.130321,202502
+64212,Pike Solar Hybrid,Duke Energy Renewables Services,Fountain,El Paso,solar,175.0,175.0,38.6217,-104.5814,202502
+64265,Rock Creek 2 CSG,Greenbacker Renewable Energy Corporation,Alamosa,Alamosa,solar,1.6,1.6,37.39955,-105.90341,202502
+64266,Alamosa Solar South CSG,Greenbacker Renewable Energy Corporation,Alamosa,Alamosa,solar,1.6,1.6,37.4512,-105.85916,202502
+64352,Mtn Solar 6 LLC (CSG),Nautilus Solar Solutions,Sterling,Logan,solar,2.0,2.0,40.613557,-103.233735,202502
+64353,NSE Camber Solar PS11 LLC (CSG),Nautilus Solar Solutions,Sterling,Logan,solar,2.0,2.0,40.613557,-103.233735,202502
+64355,"NSE Camber BH CSG 2, LLC",Nautilus Solar Solutions,Ordway,Crowley,solar,2.0,2.0,38.209158,-103.747306,202502
+64356,NSE Camber Solar PS13 LLC (CSG),Nautilus Solar Solutions,Sterling,Logan,solar,2.0,2.0,40.619084,-103.158886,202502
+64357,NSE Camber Solar PS6 LLC CSG,Nautilus Solar Solutions,Platteville,Weld,solar,2.0,2.0,40.260736,-104.824172,202502
+64358,NSE Camber Solar PS5 LLC (CSG),Nautilus Solar Solutions,Platteville,Weld,solar,2.0,2.0,40.250222,-104.839513,202502
+64359,Pivot Solar 12 LLC(CSG),Nautilus Solar Solutions,Sterling,Logan,solar,1.0,1.0,40.613557,-103.233735,202502
+64386,Gilcrest V CSG,SunShare Management,Platteville,Weld,solar,4.8,4.8,40.317966,-104.770747,202502
+64388,TruStile Doors - Denver,SkyHigh 2 Solar,Denver,Adams,solar,1.2,1.2,39.825708,-104.97312,202502
+65806,DIA 8,Greenbacker Renewable Energy Corporation,Denver,Denver,solar,4.5,4.5,39.903739,-104.663383,202502
+65898,Gaylord Rockies CHP,"Carstensen Wind, LLC (Longroad)",Aurora,Adams,natural gas,4.0,4.0,39.82,-104.75,202502
+65990,USS Giveback Solar LLC (CSG),United States Solar Corporation,Pueblo,Pueblo,solar,2.0,2.0,38.14347,-104.25341,202502
+66014,"Bronco Plains Wind II, LLC","Bronco Plains Wind II, LLC",Kit Carson,Kit Carson,wind,200.0,199.0,39.184,-102.97,202502
+66095,"Cortez Solar 1, LLC",Greenbacker Renewable Energy Corporation,Cortez,Montezuma,solar,2.2,2.2,37.361706,-108.524683,202502
+66141,"Cortez Solar 3, LLC",Greenbacker Renewable Energy Corporation,Cortez,Montezuma,solar,2.0,2.0,37.303925,-108.579549,202502
+63681,Oak Leaf Solar XXXIII LLC (Lantz),Greenbacker Renewable Energy Corporation,Salida,Chaffee,solar,3.0,3.0,38.5357,-106.0753,202502
+63722,Rawhide Prairie Solar Hybrid,Greenbacker Renewable Energy Corporation,Wellington,Larimer,solar,23.0,23.0,40.857978,-105.015561,202502
+63731,Neptune Energy Center Hybrid,"Neptune Energy Center, LLC",Boone,Pueblo,solar,450.0,450.0,38.330263,-104.414155,202502
+63753,"Platteville Solar CSG, LLC",Greenbacker Renewable Energy Corporation,Platteville,Weld,solar,1.3,1.3,40.22833,-104.77471,202502
+63770,Bighorn Solar 1,"Lightsource Renewable Energy Asset Management, LLC",Pueblo,Pueblo,solar,240.0,240.0,38.207518,-104.596708,202502
+63776,Thunder Wolf Energy Center Hybrid,"Thunder Wolf Energy Center, LLC",Avondale,Pueblo,solar,348.0,348.0,38.1899,-104.39804,202502
+63803,"Bronco Plains Wind, LLC","Bronco Plains Wind, LLC",Flagler,Kit Carson,wind,300.0,299.0,39.088845,-103.025074,202502
+63869,IBM Solar,"DG Colorado Solar, LLC",Boulder,Boulder,solar,8.1,8.1,40.038266,-105.244892,202502
+64021,Alden Solar CSG LLC,Greenbacker Renewable Energy Corporation,Greeley,Weld,solar,1.6,1.6,40.45633,-104.58107,202502
+64024,"Monte Vista Solar 2 CSG, LLC",Greenbacker Renewable Energy Corporation,Monte Vista,Rio Grande,solar,1.6,1.6,37.57176,-106.09988,202502
+64031,"Fremont CO 1, LLC",Greenbacker Renewable Energy Corporation,Canon City,Fremont,solar,1.8,1.8,38.46446,-105.21246,202502
+64123,James W. Broderick Hydropower Plant,James W. Broderick Hydropower Plant,Pueblo,Pueblo,hydroelectric,7.5,7.1,38.27,-104.72,202502
+65178,Mtn. Solar 4 (CSG),Standard Solar,Lakewood,Jefferson,solar,1.5,1.5,39.727586,-105.113057,202502
+65231,"Hunter Solar, LLC (CO)","Hunter Solar, LLC",Bennett,Arapahoe,solar,75.0,75.0,39.626617,-104.465038,202502
+65235,Venture 2 - 1B,UXI CSG Venture 2 8302 LLC,Aurora,Adams,solar,1.5,1.5,39.752244,-104.66509,202502
+65236,Venture 3 - 1C,UXI CSG Venture 3 8303 LLC,Aurora,Adams,solar,1.5,1.5,39.750499,-104.66733,202502
+65237,Venture 4 - 1D,UXI CSG Venture 4 8304 LLC,Aurora,Adams,solar,1.5,1.5,39.752334,-104.66733,202502
+64648,Pivot Solar 4 LLC (CSG),Nautilus Solar Solutions,Platteville,Weld,solar,2.0,2.0,40.228419,-104.777024,202502
+64649,Pivot Solar 1 LLC (CSG),Nautilus Solar Solutions,Parachute,Garfield,solar,1.0,1.0,39.414671,-108.090731,202502
+64650,Pivot Solar 14 LLC (CSG),Nautilus Solar Solutions,Brush,Morgan,solar,2.0,2.0,40.266898,-103.657514,202502
+64651,Pivot Solar 2 LLC (CSG),Nautilus Solar Solutions,Brush,Morgan,solar,2.0,2.0,40.266898,-103.657514,202502
+64652,Pivot Solar 15 LLC (CSG),Nautilus Solar Solutions,Brush,Morgan,solar,1.0,1.0,40.266856,-103.65937,202502
+64653,Pivot Solar 7 LLC (CSG),Nautilus Solar Solutions,Rifle,Garfield,solar,2.0,2.0,39.523107,-107.815344,202502
+64654,Pivot Solar 3 LLC (CSG),Nautilus Solar Solutions,Parachute,Garfield,solar,2.0,2.0,39.414671,-108.090731,202502
+64655,Pivot Solar 8 LLC (CSG),Nautilus Solar Solutions,Platteville,Weld,solar,2.0,2.0,40.241166,-104.771384,202502
+64831,Oak Leaf Solar XVIII LLC,Greenbacker Renewable Energy Corporation,Denver,Denver,solar,9.0,9.0,39.892563,-104.668494,202502
+64872,"Panorama Wind, LLC","Leeward Asset Management, LLC",Grover,Weld,wind,145.0,145.0,40.952057,-103.907562,202502
+64880,Venture 1 - 1A CSG,UXI CSG Venture 1 8301 LLC,Aurora,Adams,solar,1.5,1.5,39.752297,-104.667388,202502
+65032,Sun Mountain Solar 1,"Lightsource Renewable Energy Asset Management, LLC",Unincorporated Pueblo,Pueblo,solar,200.0,200.0,38.180331,-104.518529,202502
+65059,"Niyol Wind, LLC","Niyol Wind, LLC",Fleming,Logan,wind,205.6,205.0,40.613364,-102.9526,202502
+65084,Pitkin County Solar,Coolangatta Solar LLC,Aspen,Pitkin,solar,5.0,5.0,39.247705,-106.876811,202502
+65520,Vasquez V CSG,SunShare Management,Platteville,Weld,solar,4.0,4.0,40.231806,-104.79894,202502
+65609,Gilcrest Sun CSG,SunShare Management,Platteville,Weld,solar,1.8,1.8,40.293752,-104.806202,202502
+66736,Oak Leaf - CSG Portfolio (OL 36),"Distributed Solar Development, LLC",Watkins,Arapahoe,solar,1.5,1.5,39.6517,-104.5315,202502
+66737,Oak Leaf - CSG Portfolio (OL 37),"Distributed Solar Development, LLC",Watkins,Adams,solar,1.5,1.5,39.7854,-104.5913,202502
+66738,Oak Leaf - CSG Portfolio (OL 38),"Distributed Solar Development, LLC",Watkins,Adams,solar,1.5,1.5,39.7854,-104.5913,202502
+66739,Oak Leaf - CSG Portfolio (OL 39),"Distributed Solar Development, LLC",Watkins,Arapahoe,solar,1.5,1.5,39.65528,-104.52848,202502
+66740,Oak Leaf - CSG Portfolio (OL 44),"Distributed Solar Development, LLC",Watkins,Adams,solar,1.5,1.5,39.78308,-104.58385,202502
+66945,East Victory Way Solar,East Victory Way Solar LLC,Craig,Moffat,solar,4.0,4.0,40.51313,-107.50183,202502
+67160,Springfield Wind,Arkansas River Power Authority,Springfield,Baca,wind,1.5,1.5,37.21444,-102.3933,202502
+67201,DIA 9,Greenbacker Renewable Energy Corporation,Denver,Denver,solar,9.8,9.8,39.84666,-104.664338,202502
+67300,Rattlesnake Ridge Battery Storage,"United Power, Inc",Hudson,Weld,batteries,11.8,11.8,40.197388,-104.608011,202502
+67301,Parkway Battery Storage,"United Power, Inc",Broomfield,Broomfield,batteries,7.8,7.8,39.985694,-105.010444,202502
+67302,Frederick Battery Storage,"United Power, Inc",Frederick,Weld,batteries,7.8,7.8,40.10462,-104.984515,202502
+67303,Mead Battery Storage,"United Power, Inc",Longmont,Weld,batteries,7.8,7.8,40.219394,-104.942166,202502
+67304,Davis Battery Storage,"United Power, Inc",Fort Lupton,Weld,batteries,11.8,11.8,40.144366,-104.745068,202502
+67305,Bromley Battery Storage,"United Power, Inc",Brighton,Adams,batteries,11.8,11.8,39.978775,-104.768675,202502
+67306,Keenesburg Battery Storage,"United Power, Inc",Keenesburg,Weld,batteries,11.8,11.8,40.146214,-104.548727,202502
+67307,Platte Valley Battery Storage,"United Power, Inc",Longmont,Weld,batteries,7.8,7.8,39.988332,-104.845127,202502
+67361,Dove Solar CSG,SunShare Management,Johnstown,Weld,solar,5.0,5.0,40.318,-104.8914,202502
+67362,Lark Bunting Solar CSG,SunShare Management,Platteville,Weld,solar,5.0,5.0,40.311735,-104.77139,202502
+67364,BecLee Solar CSG,SunShare Management,Greely,Weld,solar,5.0,5.0,40.47111,-104.65139,202502
+67419,CSWIND America Inc.,"CS Wind America, Inc.",Pueblo,Pueblo,solar,12.3,11.3,38.169473,-104.618971,202502
+67441,Pivot Solar 9,Nautilus Solar Solutions,Aurora,Arapahoe,solar,1.7,1.7,39.72736,-104.76954,202502
+67446,Pivot Solar 10,Nautilus Solar Solutions,Aurora,Arapahoe,solar,1.7,1.7,39.72883,-104.77063,202502
+66169,"Cortez Solar 2, LLC",Greenbacker Renewable Energy Corporation,Cortez,Montezuma,solar,5.0,5.0,37.378286,-108.614935,202502
+67465,"CBEP Solar 1, LLC",Green Street Power Partners,Sterling,Logan,solar,5.0,5.0,40.665825,-103.203525,202502
+67466,"CBEP Solar 4, LLC",Green Street Power Partners,Milliken,Weld,solar,4.0,4.0,40.319191,-104.836243,202502
+67467,"CBEP Solar 5, LLC",Green Street Power Partners,Johnstown,Weld,solar,5.0,5.0,40.340485,-104.881674,202502
+66247,"Ash Mesa Solar, LLC","Ash Mesa Solar, LLC",Olathe,Montrose,solar,7.8,7.8,38.663372,-107.996652,202502
+66271,Ameresco HCE Solar LLC,Ameresco HCE Solar LLC,Glenwood Springs,Garfield,batteries,10.3,10.3,39.46647,-107.234767,202502
+66432,USS Fruita Solar LLC CSG,United States Solar Corporation,Fruita,Mesa,solar,2.0,2.0,39.09194,-108.42313,202502
+66436,USS Cogburn Solar LLC (CSG),United States Solar Corporation,Greeley,Weld,solar,2.4,2.4,40.464272,-104.610156,202502
+68041,Overland,Greenbacker Renewable Energy Corporation,Hudson,Weld,solar,11.0,11.0,40.135008,-104.645395,202502
+68058,Prairie Center Energy LLC,Whetstone Power Operations LLC,Brighton,Adams,batteries,35.4,33.7,39.930281,-104.794297,202502
+68234,Vinelands Power Plant,Grand Valley Power LLC,Palisade,Mesa,hydroelectric,4.5,3.5,39.101686,-108.345744,202502
+68639,CBEP Solar 7,Green Street Power Partners, , ,solar,5.0,5.0,40.34036,-104.87889,202502
+68640,ECA CO Greeley,Green Street Power Partners, , ,solar,3.3,3.3,40.481029,-104.715909,202502
