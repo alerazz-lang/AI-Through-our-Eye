@@ -1,5 +1,4 @@
 # AI-Through-our-Eye
-# AI-Through-our-Eye
 ## What is it?
 **AI Through our Eye** is a web application designed to gamify and educate its viewers on the increasing production of data centers in Colorado and its costs and benefits. Through guidance and help from Artificial Intelligence, **AI Through our Eye** builds a map representation of the state of Colorado using real data. On this map is a draggable data center icon that represents a plausible data center. The user drags this icon along the map to explore the beneficiary and negative impacts of a data center in each place. A sidebar on the right will score the data center's proposed location out of ten based on selected values that the user will choose that corresponds to their beliefs. 
 
